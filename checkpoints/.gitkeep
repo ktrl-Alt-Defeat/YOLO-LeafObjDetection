@@ -1,0 +1,2 @@
+# Placeholder to retain checkpoints/ directory in git.
+# Model weights (.pt files) will be placed or downloaded here in future modules upon explicit user action.

@@ -1,0 +1,73 @@
+# ==============================================================================
+# YOLO11x Plant Leaf Detection — Production .gitignore
+# ==============================================================================
+
+# 1. Python bytecode, cache & runtime environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# 2. Local SSL Certificates & Private Keys
+*.pem
+*.key
+*.crt
+web/mobile_scanner/*.pem
+web/mobile_scanner/*.key
+
+# 3. Serialized Model Checkpoints & Large Weights (>100MB blocked by GitHub)
+# (Host production weights on GitHub Releases or cloud storage)
+*.pt
+*.pth
+*.onnx
+*.engine
+*.tflite
+*.mlmodel
+*.torchscript
+checkpoints/*.pt
+checkpoints/*.pth
+yolo26n.pt
+
+# 4. Heavy Training Artifacts & Large Visualization Dumps
+runs/
+outputs/runs/
+outputs/predictions/
+outputs/visualizations/
+outputs/manual_tests/
+outputs/captures/
+*.log
+
+# 5. Preserve Benchmark Metrics, Manifests & Audit Reports
+!outputs/metrics/
+!outputs/metrics/*.json
+!outputs/metrics/*.md
+!outputs/metrics/*.csv
+
+# 6. Raw & Heavy Image Datasets (>1.6 GB across 3,350+ files)
+# (Keep folder structure and configs, ignore heavy image/label files)
+data/Plant_Phenotyping_Datasets/
+data/yolo_leaf_dataset/images/*
+!data/yolo_leaf_dataset/images/.gitkeep
+data/yolo_leaf_dataset/labels/*
+!data/yolo_leaf_dataset/labels/.gitkeep
+data/images/
+data/labels/
+
+# Preserve dataset configuration
+!data/yolo_leaf_dataset/data.yaml
+
+# 7. IDE, OS & Editor Artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak

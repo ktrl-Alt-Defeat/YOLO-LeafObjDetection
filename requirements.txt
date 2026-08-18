@@ -1,0 +1,36 @@
+# ==============================================================================
+# YOLO11n Leaf Object Detection — Python Requirements
+# ==============================================================================
+# This requirements file specifies the core dependencies for the YOLO11n leaf
+# localization pipeline (environment verification, dataset processing, inference,
+# evaluation, and future training).
+#
+# Primary YOLO Framework:
+# - ultralytics: Official library for YOLO11 models (detection, export, metrics)
+#
+# Core Deep Learning & Computer Vision:
+# - torch / torchvision: Tensor operations, GPU acceleration, vision utilities
+# - opencv-python: Image I/O, bounding box rendering, crop extraction
+# - Pillow: Image manipulation and verification
+#
+# Scientific Computing & Visualization:
+# - numpy: Array manipulations and normalized coordinate calculations
+# - matplotlib: Visualization of metrics, confusion matrices, and detection samples
+# - pyyaml: Reading and writing dataset and training configuration files
+# - tqdm: Progress bars for dataset validation and batch processing
+# ==============================================================================
+
+ultralytics>=8.3.0
+torch>=2.0.0
+torchvision>=0.15.0
+opencv-python-headless>=4.8.0
+Pillow>=9.5.0
+numpy>=1.24.0
+matplotlib>=3.7.0
+PyYAML>=6.0
+tqdm>=4.65.0
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+python-multipart>=0.0.6
+huggingface_hub>=0.20.0
+requests>=2.28.0

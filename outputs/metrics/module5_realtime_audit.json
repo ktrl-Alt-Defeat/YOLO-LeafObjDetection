@@ -1,0 +1,397 @@
+{
+    "metadata": {
+        "model_name": "YOLO11x Fine-Tuned (best.pt)",
+        "checkpoint_path": "C:/cts/yolo11n/outputs/runs/yolo11x_leaf_finetune/weights/best.pt",
+        "checkpoint_size_mb": 435.0,
+        "parameter_count_million": 56.87,
+        "pre_audit_sha256": "d0e20fc38a48eb63686d441a6eeeb35a2035b0b71e32b472b59b870a7f334335",
+        "post_audit_sha256": "d0e20fc38a48eb63686d441a6eeeb35a2035b0b71e32b472b59b870a7f334335",
+        "checkpoint_immutable": true,
+        "test_images_count": 52,
+        "ground_truth_leaves_count": 581,
+        "device": "NVIDIA GeForce RTX 2050",
+        "gpu_vram_gb": 4.0,
+        "timestamp": "2026-08-16 06:22:26"
+    },
+    "resolution_speed_benchmark": {
+        "320": {
+            "resolution": "320x320",
+            "preprocess_ms": 3.86,
+            "inference_ms": 125.23,
+            "postprocess_ms": 8.01,
+            "total_latency_ms": 137.1,
+            "median_inference_ms": 111.83,
+            "p95_inference_ms": 159.75,
+            "fps": 7.99,
+            "peak_vram_mb": 289.3
+        },
+        "416": {
+            "resolution": "416x416",
+            "preprocess_ms": 4.5,
+            "inference_ms": 125.84,
+            "postprocess_ms": 7.56,
+            "total_latency_ms": 137.9,
+            "median_inference_ms": 116.33,
+            "p95_inference_ms": 147.17,
+            "fps": 7.95,
+            "peak_vram_mb": 313.14
+        },
+        "512": {
+            "resolution": "512x512",
+            "preprocess_ms": 5.43,
+            "inference_ms": 120.87,
+            "postprocess_ms": 7.37,
+            "total_latency_ms": 133.67,
+            "median_inference_ms": 109.78,
+            "p95_inference_ms": 138.95,
+            "fps": 8.27,
+            "peak_vram_mb": 343.36
+        },
+        "640": {
+            "resolution": "640x640",
+            "preprocess_ms": 6.64,
+            "inference_ms": 124.43,
+            "postprocess_ms": 7.74,
+            "total_latency_ms": 138.81,
+            "median_inference_ms": 108.68,
+            "p95_inference_ms": 216.89,
+            "fps": 8.04,
+            "peak_vram_mb": 394.52
+        }
+    },
+    "confidence_threshold_analysis": {
+        "0.10": {
+            "confidence_threshold": 0.1,
+            "total_detections": 847,
+            "detections_per_image": 16.29,
+            "true_positives": 447,
+            "false_positives": 400,
+            "false_negatives": 134,
+            "precision": 0.5277,
+            "recall": 0.7694,
+            "f1_score": 0.6261
+        },
+        "0.20": {
+            "confidence_threshold": 0.2,
+            "total_detections": 640,
+            "detections_per_image": 12.31,
+            "true_positives": 414,
+            "false_positives": 226,
+            "false_negatives": 167,
+            "precision": 0.6469,
+            "recall": 0.7126,
+            "f1_score": 0.6781
+        },
+        "0.30": {
+            "confidence_threshold": 0.3,
+            "total_detections": 512,
+            "detections_per_image": 9.85,
+            "true_positives": 370,
+            "false_positives": 142,
+            "false_negatives": 211,
+            "precision": 0.7227,
+            "recall": 0.6368,
+            "f1_score": 0.677
+        },
+        "0.40": {
+            "confidence_threshold": 0.4,
+            "total_detections": 402,
+            "detections_per_image": 7.73,
+            "true_positives": 329,
+            "false_positives": 73,
+            "false_negatives": 252,
+            "precision": 0.8184,
+            "recall": 0.5663,
+            "f1_score": 0.6694
+        },
+        "0.50": {
+            "confidence_threshold": 0.5,
+            "total_detections": 286,
+            "detections_per_image": 5.5,
+            "true_positives": 252,
+            "false_positives": 34,
+            "false_negatives": 329,
+            "precision": 0.8811,
+            "recall": 0.4337,
+            "f1_score": 0.5813
+        },
+        "0.60": {
+            "confidence_threshold": 0.6,
+            "total_detections": 165,
+            "detections_per_image": 3.17,
+            "true_positives": 151,
+            "false_positives": 14,
+            "false_negatives": 430,
+            "precision": 0.9152,
+            "recall": 0.2599,
+            "f1_score": 0.4048
+        },
+        "0.70": {
+            "confidence_threshold": 0.7,
+            "total_detections": 62,
+            "detections_per_image": 1.19,
+            "true_positives": 61,
+            "false_positives": 1,
+            "false_negatives": 520,
+            "precision": 0.9839,
+            "recall": 0.105,
+            "f1_score": 0.1897
+        },
+        "0.80": {
+            "confidence_threshold": 0.8,
+            "total_detections": 4,
+            "detections_per_image": 0.08,
+            "true_positives": 4,
+            "false_positives": 0,
+            "false_negatives": 577,
+            "precision": 1.0,
+            "recall": 0.0069,
+            "f1_score": 0.0137
+        }
+    },
+    "density_analysis": {
+        "sparse_leaves": {
+            "images": 1,
+            "gt_leaves": 6,
+            "tp": 5,
+            "fp": 4,
+            "fn": 1,
+            "precision": 0.5556,
+            "recall": 0.8333,
+            "f1_score": 0.6667
+        },
+        "medium_density": {
+            "images": 26,
+            "gt_leaves": 250,
+            "tp": 168,
+            "fp": 75,
+            "fn": 82,
+            "precision": 0.6914,
+            "recall": 0.672,
+            "f1_score": 0.6815
+        },
+        "dense_overlapping": {
+            "images": 16,
+            "gt_leaves": 266,
+            "tp": 188,
+            "fp": 80,
+            "fn": 78,
+            "precision": 0.7015,
+            "recall": 0.7068,
+            "f1_score": 0.7041
+        },
+        "tobacco_broad": {
+            "images": 9,
+            "gt_leaves": 59,
+            "tp": 24,
+            "fp": 21,
+            "fn": 35,
+            "precision": 0.5333,
+            "recall": 0.4068,
+            "f1_score": 0.4615
+        }
+    },
+    "stability_analysis": {
+        "total_simulated_frames": 40,
+        "stable_frame_rate_pct": 55.0,
+        "mean_consecutive_box_iou": 0.4643,
+        "mean_center_drift_px": 60.18,
+        "mean_confidence_delta": 0.078
+    },
+    "crop_quality_analysis": {
+        "sample_crops_count": 12,
+        "mean_aspect_ratio": 1.0800000429153442,
+        "mean_image_area_pct": 17.309999465942383,
+        "boundary_clipped_count": 9,
+        "samples": [
+            {
+                "image": "ara2012_plant006_rgb.png",
+                "crop_file": "leaf_crop_01_ara2012_plant006_rgb_conf0.81.png",
+                "crop_w_px": 127,
+                "crop_h_px": 128,
+                "padded_w_px": 152,
+                "padded_h_px": 155,
+                "aspect_ratio": 0.9900000095367432,
+                "image_area_pct": 23.0,
+                "confidence": 0.8132,
+                "boundary_clipped": true
+            },
+            {
+                "image": "ara2012_plant007_rgb.png",
+                "crop_file": "leaf_crop_02_ara2012_plant007_rgb_conf0.69.png",
+                "crop_w_px": 73,
+                "crop_h_px": 62,
+                "padded_w_px": 89,
+                "padded_h_px": 75,
+                "aspect_ratio": 1.1699999570846558,
+                "image_area_pct": 9.359999656677246,
+                "confidence": 0.6928,
+                "boundary_clipped": false
+            },
+            {
+                "image": "ara2012_plant009_rgb.png",
+                "crop_file": "leaf_crop_03_ara2012_plant009_rgb_conf0.71.png",
+                "crop_w_px": 88,
+                "crop_h_px": 92,
+                "padded_w_px": 106,
+                "padded_h_px": 102,
+                "aspect_ratio": 0.9599999785423279,
+                "image_area_pct": 12.399999618530273,
+                "confidence": 0.7071,
+                "boundary_clipped": true
+            },
+            {
+                "image": "ara2012_plant015_rgb.png",
+                "crop_file": "leaf_crop_04_ara2012_plant015_rgb_conf0.73.png",
+                "crop_w_px": 147,
+                "crop_h_px": 140,
+                "padded_w_px": 177,
+                "padded_h_px": 169,
+                "aspect_ratio": 1.0499999523162842,
+                "image_area_pct": 19.149999618530273,
+                "confidence": 0.7284,
+                "boundary_clipped": false
+            },
+            {
+                "image": "ara2012_plant020_rgb.png",
+                "crop_file": "leaf_crop_05_ara2012_plant020_rgb_conf0.75.png",
+                "crop_w_px": 112,
+                "crop_h_px": 92,
+                "padded_w_px": 135,
+                "padded_h_px": 110,
+                "aspect_ratio": 1.2200000286102295,
+                "image_area_pct": 16.559999465942383,
+                "confidence": 0.7524,
+                "boundary_clipped": false
+            },
+            {
+                "image": "ara2012_plant036_rgb.png",
+                "crop_file": "leaf_crop_06_ara2012_plant036_rgb_conf0.82.png",
+                "crop_w_px": 149,
+                "crop_h_px": 153,
+                "padded_w_px": 180,
+                "padded_h_px": 169,
+                "aspect_ratio": 0.9800000190734863,
+                "image_area_pct": 16.34000015258789,
+                "confidence": 0.8184,
+                "boundary_clipped": true
+            },
+            {
+                "image": "ara2012_plant042_rgb.png",
+                "crop_file": "leaf_crop_07_ara2012_plant042_rgb_conf0.72.png",
+                "crop_w_px": 119,
+                "crop_h_px": 101,
+                "padded_w_px": 143,
+                "padded_h_px": 116,
+                "aspect_ratio": 1.1799999475479126,
+                "image_area_pct": 18.25,
+                "confidence": 0.7219,
+                "boundary_clipped": true
+            },
+            {
+                "image": "ara2012_plant045_rgb.png",
+                "crop_file": "leaf_crop_08_ara2012_plant045_rgb_conf0.71.png",
+                "crop_w_px": 133,
+                "crop_h_px": 112,
+                "padded_w_px": 161,
+                "padded_h_px": 132,
+                "aspect_ratio": 1.190000057220459,
+                "image_area_pct": 16.56999969482422,
+                "confidence": 0.7051,
+                "boundary_clipped": true
+            },
+            {
+                "image": "ara2012_plant053_rgb.png",
+                "crop_file": "leaf_crop_09_ara2012_plant053_rgb_conf0.75.png",
+                "crop_w_px": 166,
+                "crop_h_px": 182,
+                "padded_w_px": 200,
+                "padded_h_px": 208,
+                "aspect_ratio": 0.9100000262260437,
+                "image_area_pct": 21.31999969482422,
+                "confidence": 0.7522,
+                "boundary_clipped": true
+            },
+            {
+                "image": "ara2012_plant059_rgb.png",
+                "crop_file": "leaf_crop_10_ara2012_plant059_rgb_conf0.64.png",
+                "crop_w_px": 127,
+                "crop_h_px": 170,
+                "padded_w_px": 153,
+                "padded_h_px": 187,
+                "aspect_ratio": 0.75,
+                "image_area_pct": 21.940000534057617,
+                "confidence": 0.637,
+                "boundary_clipped": true
+            },
+            {
+                "image": "ara2012_plant066_rgb.png",
+                "crop_file": "leaf_crop_11_ara2012_plant066_rgb_conf0.68.png",
+                "crop_w_px": 179,
+                "crop_h_px": 138,
+                "padded_w_px": 197,
+                "padded_h_px": 166,
+                "aspect_ratio": 1.2999999523162842,
+                "image_area_pct": 16.3799991607666,
+                "confidence": 0.6797,
+                "boundary_clipped": true
+            },
+            {
+                "image": "ara2012_plant071_rgb.png",
+                "crop_file": "leaf_crop_12_ara2012_plant071_rgb_conf0.70.png",
+                "crop_w_px": 157,
+                "crop_h_px": 126,
+                "padded_w_px": 174,
+                "padded_h_px": 152,
+                "aspect_ratio": 1.25,
+                "image_area_pct": 16.399999618530273,
+                "confidence": 0.6962,
+                "boundary_clipped": true
+            }
+        ]
+    },
+    "production_suitability_scorecard": {
+        "detection_accuracy": "PASS",
+        "recall": "PASS",
+        "precision": "PASS",
+        "dense_leaf_detection": "REVIEW",
+        "boundary_leaf_detection": "PASS",
+        "inference_latency": "REVIEW",
+        "real_time_camera_suitability": "PASS",
+        "bounding_box_crop_quality": "PASS",
+        "detection_stability": "PASS",
+        "auto_capture_readiness": "PASS",
+        "mobile_deployment_readiness": "FAIL"
+    },
+    "generated_visualizations": {
+        "errors": [
+            "error_analysis_01_ara2012_plant020_rgb_dense_center_misses.png",
+            "error_analysis_02_ara2012_plant053_rgb_boundary_leaf_localization.png",
+            "error_analysis_03_ara2013_plant104_rgb_overlapping_leaves.png",
+            "error_analysis_04_ara2012_plant020_rgb_small_rosette_leaves.png",
+            "error_analysis_05_ara2012_plant036_rgb_tobacco_broad_canopy.png",
+            "error_analysis_06_ara2012_plant042_rgb_tobacco_leaf_overlap.png"
+        ],
+        "stability": [
+            "stability_sequence_01_ara2012_plant006_rgb.png",
+            "stability_sequence_02_ara2012_plant007_rgb.png",
+            "stability_sequence_03_ara2012_plant009_rgb.png",
+            "stability_sequence_04_ara2012_plant015_rgb.png",
+            "stability_sequence_05_ara2012_plant020_rgb.png"
+        ],
+        "crops": [
+            "leaf_crop_01_ara2012_plant006_rgb_conf0.81.png",
+            "leaf_crop_02_ara2012_plant007_rgb_conf0.69.png",
+            "leaf_crop_03_ara2012_plant009_rgb_conf0.71.png",
+            "leaf_crop_04_ara2012_plant015_rgb_conf0.73.png",
+            "leaf_crop_05_ara2012_plant020_rgb_conf0.75.png",
+            "leaf_crop_06_ara2012_plant036_rgb_conf0.82.png",
+            "leaf_crop_07_ara2012_plant042_rgb_conf0.72.png",
+            "leaf_crop_08_ara2012_plant045_rgb_conf0.71.png",
+            "leaf_crop_09_ara2012_plant053_rgb_conf0.75.png",
+            "leaf_crop_10_ara2012_plant059_rgb_conf0.64.png",
+            "leaf_crop_11_ara2012_plant066_rgb_conf0.68.png",
+            "leaf_crop_12_ara2012_plant071_rgb_conf0.70.png"
+        ]
+    }
+}

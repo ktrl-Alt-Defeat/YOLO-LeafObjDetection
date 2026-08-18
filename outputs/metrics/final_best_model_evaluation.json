@@ -1,0 +1,161 @@
+{
+    "metadata": {
+        "module": "Module 6 \u2014 Final Frozen Test Evaluation",
+        "model_name": "YOLO11x 100-Epoch Fine-Tuned (best.pt)",
+        "checkpoint_path": "C:/cts/yolo11n/outputs/runs/yolo11x_leaf_finetune/weights/best.pt",
+        "checkpoint_size_mb": 109.09,
+        "parameter_count_million": 56.87,
+        "parameter_count_exact": 56874931,
+        "pre_eval_sha256": "09f612f6516cafd6df8429ec15375237e0c4bafc772a6f68042e11f402d08d5f",
+        "post_eval_sha256": "09f612f6516cafd6df8429ec15375237e0c4bafc772a6f68042e11f402d08d5f",
+        "checkpoint_immutable": true,
+        "evaluation_split": "test",
+        "test_images_count": 52,
+        "ground_truth_boxes_count": 581,
+        "confidence_threshold": 0.25,
+        "iou_threshold": 0.6,
+        "image_size": 640,
+        "device": "NVIDIA GeForce RTX 2050",
+        "gpu_peak_memory_mb": 404.6,
+        "timestamp": "2026-08-16 15:59:56"
+    },
+    "final_test_metrics": {
+        "mAP_50": 0.7995,
+        "mAP_50_95": 0.4045,
+        "precision": 0.8696,
+        "recall": 0.821,
+        "f1_score": 0.8446,
+        "true_positives": 498,
+        "false_positives": 163,
+        "false_negatives": 83
+    },
+    "model_comparison": {
+        "previous_model_module4": {
+            "mAP50": 0.6046,
+            "mAP50_95": 0.2267,
+            "precision": 0.7095,
+            "recall": 0.6695,
+            "f1": 0.6889,
+            "latency_ms": 132.8,
+            "fps": 7.53
+        },
+        "new_best_model_module6": {
+            "mAP50": 0.7995,
+            "mAP50_95": 0.4045,
+            "precision": 0.8696,
+            "recall": 0.821,
+            "f1": 0.8446,
+            "latency_ms": 75.2,
+            "fps": 13.3
+        },
+        "deltas_vs_previous": {
+            "mAP50_delta_abs": 0.1949,
+            "mAP50_delta_pct": "+32.24%",
+            "mAP50_95_delta_abs": 0.1778,
+            "mAP50_95_delta_pct": "+78.45%",
+            "precision_delta_abs": 0.1601,
+            "precision_delta_pct": "+22.57%",
+            "recall_delta_abs": 0.1515,
+            "recall_delta_pct": "+22.63%",
+            "f1_delta_abs": 0.1557,
+            "f1_delta_pct": "+22.60%"
+        },
+        "pretrained_baseline": {
+            "mAP50": 0.0273,
+            "mAP50_95": 0.0073,
+            "precision": 0.3913,
+            "recall": 0.062,
+            "f1": 0.107,
+            "latency_ms": 135.03,
+            "fps": 7.41
+        },
+        "deltas_vs_baseline": {
+            "mAP50_delta_abs": 0.7722,
+            "mAP50_delta_pct": "+2828.69%",
+            "mAP50_95_delta_abs": 0.3972,
+            "mAP50_95_delta_pct": "+5441.77%"
+        }
+    },
+    "final_model_decision": {
+        "decision": "NEW BEST.PT IS BETTER",
+        "rationale": "The new 100-epoch checkpoint achieved higher mAP@0.50 (0.7995 vs 0.6046) and mAP@0.50:0.95 (0.4045 vs 0.2267) on the frozen test holdout.",
+        "production_checkpoint": "outputs\\runs\\yolo11x_leaf_finetune\\weights\\best.pt"
+    },
+    "detection_statistics": {
+        "total_predicted_boxes": 661,
+        "mean_predictions_per_image": 12.71,
+        "true_positives": 498,
+        "false_positives": 163,
+        "false_negatives": 83
+    },
+    "confidence_statistics": {
+        "min_confidence": 0.2505,
+        "max_confidence": 0.879,
+        "mean_confidence": 0.5467,
+        "median_confidence": 0.5489
+    },
+    "latency_benchmark_ms": {
+        "mean_inference_latency_ms": 75.2,
+        "median_inference_latency_ms": 76.24,
+        "p95_inference_latency_ms": 80.84,
+        "fps": 13.3
+    },
+    "per_subset_metrics": {
+        "Ara2012": {
+            "images": 18,
+            "ground_truth_leaves": 293,
+            "predicted_leaves": 350,
+            "true_positives": 261,
+            "false_positives": 89,
+            "false_negatives": 32,
+            "precision": 0.7457,
+            "recall": 0.8908,
+            "f1_score": 0.8118,
+            "mean_confidence": 0.5439
+        },
+        "Ara2013-Canon": {
+            "images": 25,
+            "ground_truth_leaves": 229,
+            "predicted_leaves": 260,
+            "true_positives": 198,
+            "false_positives": 62,
+            "false_negatives": 31,
+            "precision": 0.7615,
+            "recall": 0.8646,
+            "f1_score": 0.8098,
+            "mean_confidence": 0.5418
+        },
+        "Tobacco": {
+            "images": 9,
+            "ground_truth_leaves": 59,
+            "predicted_leaves": 51,
+            "true_positives": 39,
+            "false_positives": 12,
+            "false_negatives": 20,
+            "precision": 0.7647,
+            "recall": 0.661,
+            "f1_score": 0.7091,
+            "mean_confidence": 0.5909
+        }
+    },
+    "error_categorization": {
+        "missed_leaf_fn": 83,
+        "duplicate_detection_fp": 84,
+        "background_false_positive_fp": 8,
+        "low_iou_localization_error": 71
+    },
+    "visual_predictions": [
+        "module6_pred_sample_01_ara2012_plant007_rgb.png",
+        "module6_pred_sample_02_ara2012_plant009_rgb.png",
+        "module6_pred_sample_03_ara2012_plant015_rgb.png",
+        "module6_pred_sample_04_ara2012_plant020_rgb.png",
+        "module6_pred_sample_05_ara2013_plant104_rgb.png",
+        "module6_pred_sample_06_ara2013_plant132_rgb.png",
+        "module6_pred_sample_07_ara2012_plant045_rgb.png",
+        "module6_pred_sample_08_ara2012_plant053_rgb.png",
+        "module6_pred_sample_09_ara2012_plant059_rgb.png",
+        "module6_pred_sample_10_ara2012_plant066_rgb.png",
+        "module6_pred_sample_11_tobacco_plant049_rgb.png",
+        "module6_pred_sample_12_ara2012_plant088_rgb.png"
+    ]
+}

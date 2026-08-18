@@ -1,0 +1,3981 @@
+{
+    "summary": {
+        "total_rgb_images": 770,
+        "total_bbox_csvs": 605,
+        "matched_pairs": 605,
+        "unmatched_images": 165,
+        "unmatched_csvs": 0,
+        "valid_images": 770,
+        "invalid_images": 0,
+        "total_leaf_annotations": 5776,
+        "valid_leaf_annotations": 5632,
+        "invalid_leaf_annotations": 144,
+        "mean_leaves_per_image": 10.8,
+        "median_leaves_per_image": 10,
+        "min_leaves_per_image": 2,
+        "max_leaves_per_image": 20,
+        "duplicate_image_hash_groups": 0,
+        "duplicate_csv_hash_groups": 0,
+        "cross_domain_overlap_groups": 0,
+        "audit_status": "PASS",
+        "dataset_quality_status": "REVIEW REQUIRED"
+    },
+    "inventory": {
+        "Plant/Ara2012": {
+            "bbox": 120,
+            "boundaries": 120,
+            "centers": 120,
+            "label": 120,
+            "rgb": 120,
+            "other_csv": 1
+        },
+        "Plant/Ara2013-Canon": {
+            "bbox": 165,
+            "boundaries": 165,
+            "centers": 165,
+            "label": 165,
+            "rgb": 165,
+            "other_csv": 2
+        },
+        "Plant/Ara2013-RPi": {
+            "rgb": 165,
+            "other_csv": 1,
+            "bbox": 0
+        },
+        "Plant/Tobacco": {
+            "other_csv": 2,
+            "bbox": 62,
+            "boundaries": 62,
+            "centers": 62,
+            "label": 62,
+            "rgb": 62
+        },
+        "Stacks/Ara2012": {
+            "bbox": 52,
+            "label": 52,
+            "rgb": 52
+        },
+        "Stacks/Ara2013-Canon": {
+            "bbox": 136,
+            "label": 136,
+            "rgb": 136
+        },
+        "Tray/Ara2012": {
+            "bbox": 16,
+            "other_img": 16,
+            "rgb": 16
+        },
+        "Tray/Ara2013-Canon": {
+            "bbox": 27,
+            "other_img": 27,
+            "rgb": 27
+        },
+        "Tray/Ara2013-RPi": {
+            "bbox": 27,
+            "rgb": 27
+        }
+    },
+    "subsets": {
+        "Plant/Ara2012": {
+            "rgb_count": 120,
+            "bbox_count": 120,
+            "matched_count": 120,
+            "unmatched_images": 0,
+            "unmatched_csvs": 0,
+            "total_leaves": 1990,
+            "valid_leaves": 1884,
+            "invalid_leaves": 106,
+            "mean_leaves": 16.58,
+            "median_leaves": 17.0,
+            "min_leaves": 12,
+            "max_leaves": 20,
+            "unique_dimensions": [
+                "218x226",
+                "252x249",
+                "245x264",
+                "227x206",
+                "194x188",
+                "265x269",
+                "233x213",
+                "242x237",
+                "254x260",
+                "236x226",
+                "221x212",
+                "235x236",
+                "273x253",
+                "313x321",
+                "337x320",
+                "247x242",
+                "281x259",
+                "265x243",
+                "351x343",
+                "253x248",
+                "288x272",
+                "293x281",
+                "407x369",
+                "370x371",
+                "355x367",
+                "384x377",
+                "409x415",
+                "373x323",
+                "261x257",
+                "260x271",
+                "364x358",
+                "296x273",
+                "330x341",
+                "326x343",
+                "420x386",
+                "396x356",
+                "279x264",
+                "355x295",
+                "415x410",
+                "385x323",
+                "346x312",
+                "270x246",
+                "263x260",
+                "263x266",
+                "319x285",
+                "311x309",
+                "337x353",
+                "329x347",
+                "340x312",
+                "426x391",
+                "408x368",
+                "366x310",
+                "372x384",
+                "406x390",
+                "393x337",
+                "282x268",
+                "265x265",
+                "322x296",
+                "314x317",
+                "343x363",
+                "330x353",
+                "354x322",
+                "417x400",
+                "409x373",
+                "307x295",
+                "390x388",
+                "373x384",
+                "411x403",
+                "434x429",
+                "388x348",
+                "372x326",
+                "293x278",
+                "274x275",
+                "276x291",
+                "361x396",
+                "329x301",
+                "326x331",
+                "358x369",
+                "328x359",
+                "359x328",
+                "417x379",
+                "319x305",
+                "396x392",
+                "377x392",
+                "430x410",
+                "441x437",
+                "403x359",
+                "380x338",
+                "297x281",
+                "283x282",
+                "282x297",
+                "372x417",
+                "350x309",
+                "335x345",
+                "372x381",
+                "329x366",
+                "362x331",
+                "438x421",
+                "427x404",
+                "393x401",
+                "448x424",
+                "450x442",
+                "413x373",
+                "294x295",
+                "289x286",
+                "282x303",
+                "375x426",
+                "342x353",
+                "378x387",
+                "364x344",
+                "363x334",
+                "444x426",
+                "431x420",
+                "345x339",
+                "400x361",
+                "463x428",
+                "456x447",
+                "418x381",
+                "384x353",
+                "294x288"
+            ],
+            "dimension_counts": {
+                "218x226": 1,
+                "252x249": 1,
+                "245x264": 1,
+                "227x206": 1,
+                "194x188": 1,
+                "265x269": 1,
+                "233x213": 1,
+                "242x237": 1,
+                "254x260": 1,
+                "236x226": 1,
+                "221x212": 1,
+                "235x236": 1,
+                "273x253": 1,
+                "313x321": 1,
+                "337x320": 1,
+                "247x242": 1,
+                "281x259": 1,
+                "265x243": 1,
+                "351x343": 1,
+                "253x248": 1,
+                "288x272": 1,
+                "293x281": 1,
+                "407x369": 1,
+                "370x371": 1,
+                "355x367": 1,
+                "384x377": 1,
+                "409x415": 1,
+                "373x323": 1,
+                "261x257": 1,
+                "260x271": 1,
+                "364x358": 1,
+                "296x273": 1,
+                "330x341": 1,
+                "326x343": 1,
+                "420x386": 1,
+                "396x356": 1,
+                "279x264": 1,
+                "355x295": 1,
+                "415x410": 1,
+                "385x323": 1,
+                "346x312": 1,
+                "270x246": 1,
+                "263x260": 1,
+                "263x266": 1,
+                "319x285": 1,
+                "311x309": 1,
+                "337x353": 1,
+                "329x347": 1,
+                "340x312": 1,
+                "426x391": 1,
+                "408x368": 1,
+                "366x310": 1,
+                "372x384": 1,
+                "406x390": 1,
+                "393x337": 1,
+                "282x268": 1,
+                "265x265": 1,
+                "322x296": 1,
+                "314x317": 1,
+                "343x363": 1,
+                "330x353": 1,
+                "354x322": 1,
+                "417x400": 1,
+                "409x373": 1,
+                "307x295": 1,
+                "390x388": 1,
+                "373x384": 1,
+                "411x403": 1,
+                "434x429": 1,
+                "388x348": 1,
+                "372x326": 1,
+                "293x278": 1,
+                "274x275": 1,
+                "276x291": 1,
+                "361x396": 1,
+                "329x301": 1,
+                "326x331": 1,
+                "358x369": 1,
+                "328x359": 1,
+                "359x328": 1,
+                "417x379": 1,
+                "319x305": 1,
+                "396x392": 1,
+                "377x392": 1,
+                "430x410": 1,
+                "441x437": 1,
+                "403x359": 1,
+                "380x338": 1,
+                "297x281": 1,
+                "283x282": 1,
+                "282x297": 1,
+                "372x417": 1,
+                "350x309": 1,
+                "335x345": 1,
+                "372x381": 1,
+                "329x366": 1,
+                "362x331": 1,
+                "438x421": 1,
+                "427x404": 1,
+                "393x401": 1,
+                "448x424": 1,
+                "450x442": 1,
+                "413x373": 1,
+                "294x295": 1,
+                "289x286": 1,
+                "282x303": 1,
+                "375x426": 1,
+                "342x353": 1,
+                "378x387": 1,
+                "364x344": 1,
+                "363x334": 1,
+                "444x426": 1,
+                "431x420": 1,
+                "345x339": 1,
+                "400x361": 1,
+                "463x428": 1,
+                "456x447": 1,
+                "418x381": 1,
+                "384x353": 1,
+                "294x288": 1
+            },
+            "suitability": "SUITABLE (Requires minor boundary clipping at conversion)"
+        },
+        "Plant/Ara2013-Canon": {
+            "rgb_count": 165,
+            "bbox_count": 165,
+            "matched_count": 165,
+            "unmatched_images": 0,
+            "unmatched_csvs": 0,
+            "total_leaves": 1471,
+            "valid_leaves": 1438,
+            "invalid_leaves": 33,
+            "mean_leaves": 8.92,
+            "median_leaves": 9,
+            "min_leaves": 5,
+            "max_leaves": 13,
+            "unique_dimensions": [
+                "142x112",
+                "109x150",
+                "48x51",
+                "108x147",
+                "71x81",
+                "149x120",
+                "52x54",
+                "109x160",
+                "49x50",
+                "53x54",
+                "93x75",
+                "161x120",
+                "77x85",
+                "112x164",
+                "104x119",
+                "54x54",
+                "100x76",
+                "120x170",
+                "50x50",
+                "112x159",
+                "98x89",
+                "119x126",
+                "165x136",
+                "105x75",
+                "87x89",
+                "126x168",
+                "51x51",
+                "93x89",
+                "108x130",
+                "164x132",
+                "94x79",
+                "194x143",
+                "86x89",
+                "60x57",
+                "106x93",
+                "122x143",
+                "56x54",
+                "86x85",
+                "155x161",
+                "141x168",
+                "103x95",
+                "118x150",
+                "195x146",
+                "57x55",
+                "113x89",
+                "208x150",
+                "91x98",
+                "174x190",
+                "140x170",
+                "115x96",
+                "213x158",
+                "136x82",
+                "96x94",
+                "184x184",
+                "62x60",
+                "155x175",
+                "110x97",
+                "121x136",
+                "107x101",
+                "194x201",
+                "64x61",
+                "165x179",
+                "126x98",
+                "147x149",
+                "219x174",
+                "61x55",
+                "145x99",
+                "213x183",
+                "107x98",
+                "201x196",
+                "187x186",
+                "118x98",
+                "156x137",
+                "207x193",
+                "126x117",
+                "220x208",
+                "68x64",
+                "193x189",
+                "151x101",
+                "180x139",
+                "153x109",
+                "190x218",
+                "221x229",
+                "119x111",
+                "69x64",
+                "216x226",
+                "139x101",
+                "174x151",
+                "64x56",
+                "154x123",
+                "230x225",
+                "246x205",
+                "71x67",
+                "242x241",
+                "110x156",
+                "192x179",
+                "66x60",
+                "143x131",
+                "243x256",
+                "134x124",
+                "263x211",
+                "258x264",
+                "115x146",
+                "267x261",
+                "66x61",
+                "148x143",
+                "249x249",
+                "155x124",
+                "263x242",
+                "259x256",
+                "129x148",
+                "190x181",
+                "275x303",
+                "66x63",
+                "156x177",
+                "258x284",
+                "144x125",
+                "288x280",
+                "75x70",
+                "129x142",
+                "236x184",
+                "158x170",
+                "169x163",
+                "221x230",
+                "174x163",
+                "266x253",
+                "70x58",
+                "274x288",
+                "168x138",
+                "194x140",
+                "153x141",
+                "149x178",
+                "198x171",
+                "236x233",
+                "182x181",
+                "288x246",
+                "72x58",
+                "288x288",
+                "216x167",
+                "217x149",
+                "167x164",
+                "201x158",
+                "270x241",
+                "69x60",
+                "185x182",
+                "301x290",
+                "74x58",
+                "287x310",
+                "213x160",
+                "262x323",
+                "237x148",
+                "275x236",
+                "188x218",
+                "322x278",
+                "77x70",
+                "298x315",
+                "222x182",
+                "212x178",
+                "163x182"
+            ],
+            "dimension_counts": {
+                "142x112": 1,
+                "109x150": 1,
+                "48x51": 1,
+                "108x147": 1,
+                "71x81": 1,
+                "149x120": 1,
+                "52x54": 1,
+                "109x160": 1,
+                "49x50": 2,
+                "53x54": 2,
+                "93x75": 1,
+                "161x120": 1,
+                "77x85": 1,
+                "112x164": 1,
+                "104x119": 1,
+                "54x54": 2,
+                "100x76": 1,
+                "120x170": 1,
+                "50x50": 1,
+                "112x159": 1,
+                "98x89": 1,
+                "119x126": 1,
+                "165x136": 1,
+                "105x75": 1,
+                "87x89": 1,
+                "126x168": 1,
+                "51x51": 1,
+                "93x89": 1,
+                "108x130": 1,
+                "164x132": 1,
+                "94x79": 1,
+                "194x143": 1,
+                "86x89": 1,
+                "60x57": 1,
+                "106x93": 1,
+                "122x143": 1,
+                "56x54": 1,
+                "86x85": 1,
+                "155x161": 1,
+                "141x168": 1,
+                "103x95": 1,
+                "118x150": 1,
+                "195x146": 1,
+                "57x55": 2,
+                "113x89": 1,
+                "208x150": 1,
+                "91x98": 1,
+                "174x190": 1,
+                "140x170": 1,
+                "115x96": 1,
+                "213x158": 1,
+                "136x82": 1,
+                "96x94": 1,
+                "184x184": 1,
+                "62x60": 1,
+                "155x175": 1,
+                "110x97": 1,
+                "121x136": 1,
+                "107x101": 1,
+                "194x201": 1,
+                "64x61": 1,
+                "165x179": 1,
+                "126x98": 1,
+                "147x149": 1,
+                "219x174": 1,
+                "61x55": 2,
+                "145x99": 1,
+                "213x183": 1,
+                "107x98": 1,
+                "201x196": 1,
+                "187x186": 1,
+                "118x98": 1,
+                "156x137": 1,
+                "207x193": 1,
+                "126x117": 1,
+                "220x208": 1,
+                "68x64": 2,
+                "193x189": 1,
+                "151x101": 1,
+                "180x139": 1,
+                "153x109": 1,
+                "190x218": 1,
+                "221x229": 1,
+                "119x111": 1,
+                "69x64": 1,
+                "216x226": 1,
+                "139x101": 1,
+                "174x151": 1,
+                "64x56": 1,
+                "154x123": 1,
+                "230x225": 1,
+                "246x205": 1,
+                "71x67": 1,
+                "242x241": 1,
+                "110x156": 1,
+                "192x179": 1,
+                "66x60": 1,
+                "143x131": 1,
+                "243x256": 1,
+                "134x124": 1,
+                "263x211": 1,
+                "258x264": 1,
+                "115x146": 1,
+                "267x261": 1,
+                "66x61": 1,
+                "148x143": 1,
+                "249x249": 1,
+                "155x124": 1,
+                "263x242": 1,
+                "259x256": 1,
+                "129x148": 1,
+                "190x181": 1,
+                "275x303": 1,
+                "66x63": 1,
+                "156x177": 1,
+                "258x284": 1,
+                "144x125": 1,
+                "288x280": 1,
+                "75x70": 1,
+                "129x142": 1,
+                "236x184": 1,
+                "158x170": 1,
+                "169x163": 1,
+                "221x230": 1,
+                "174x163": 1,
+                "266x253": 1,
+                "70x58": 1,
+                "274x288": 1,
+                "168x138": 1,
+                "194x140": 1,
+                "153x141": 1,
+                "149x178": 1,
+                "198x171": 1,
+                "236x233": 1,
+                "182x181": 1,
+                "288x246": 1,
+                "72x58": 1,
+                "288x288": 1,
+                "216x167": 1,
+                "217x149": 1,
+                "167x164": 1,
+                "201x158": 1,
+                "270x241": 1,
+                "69x60": 1,
+                "185x182": 1,
+                "301x290": 1,
+                "74x58": 1,
+                "287x310": 1,
+                "213x160": 1,
+                "262x323": 1,
+                "237x148": 1,
+                "275x236": 1,
+                "188x218": 1,
+                "322x278": 1,
+                "77x70": 1,
+                "298x315": 1,
+                "222x182": 1,
+                "212x178": 1,
+                "163x182": 1
+            },
+            "suitability": "SUITABLE (Requires minor boundary clipping at conversion)"
+        },
+        "Plant/Ara2013-RPi": {
+            "rgb_count": 165,
+            "bbox_count": 0,
+            "matched_count": 0,
+            "unmatched_images": 165,
+            "unmatched_csvs": 0,
+            "total_leaves": 0,
+            "valid_leaves": 0,
+            "invalid_leaves": 0,
+            "mean_leaves": 0.0,
+            "median_leaves": 0.0,
+            "min_leaves": 0,
+            "max_leaves": 0,
+            "unique_dimensions": [],
+            "dimension_counts": {},
+            "suitability": "REQUIRES REVIEW (RGB only \u2014 Missing bbox CSVs)"
+        },
+        "Plant/Tobacco": {
+            "rgb_count": 62,
+            "bbox_count": 62,
+            "matched_count": 62,
+            "unmatched_images": 0,
+            "unmatched_csvs": 0,
+            "total_leaves": 357,
+            "valid_leaves": 352,
+            "invalid_leaves": 5,
+            "mean_leaves": 5.76,
+            "median_leaves": 6.0,
+            "min_leaves": 2,
+            "max_leaves": 13,
+            "unique_dimensions": [
+                "2448x2048"
+            ],
+            "dimension_counts": {
+                "2448x2048": 62
+            },
+            "suitability": "SUITABLE (Requires minor boundary clipping at conversion)"
+        },
+        "Stacks/Ara2012": {
+            "rgb_count": 52,
+            "bbox_count": 52,
+            "matched_count": 52,
+            "unmatched_images": 0,
+            "unmatched_csvs": 0,
+            "total_leaves": 832,
+            "valid_leaves": 832,
+            "invalid_leaves": 0,
+            "mean_leaves": 16,
+            "median_leaves": 16.0,
+            "min_leaves": 11,
+            "max_leaves": 20,
+            "unique_dimensions": [
+                "429x420",
+                "408x416",
+                "435x444",
+                "477x444"
+            ],
+            "dimension_counts": {
+                "429x420": 13,
+                "408x416": 13,
+                "435x444": 13,
+                "477x444": 13
+            },
+            "suitability": "POTENTIALLY SUITABLE (Time-Series Growth Stacks \u2014 100% Valid Leaves)"
+        },
+        "Stacks/Ara2013-Canon": {
+            "rgb_count": 136,
+            "bbox_count": 136,
+            "matched_count": 136,
+            "unmatched_images": 0,
+            "unmatched_csvs": 0,
+            "total_leaves": 1126,
+            "valid_leaves": 1126,
+            "invalid_leaves": 0,
+            "mean_leaves": 8.28,
+            "median_leaves": 8.0,
+            "min_leaves": 5,
+            "max_leaves": 12,
+            "unique_dimensions": [
+                "450x450"
+            ],
+            "dimension_counts": {
+                "450x450": 136
+            },
+            "suitability": "POTENTIALLY SUITABLE (Time-Series Growth Stacks \u2014 100% Valid Leaves)"
+        },
+        "Tray/Ara2012": {
+            "rgb_count": 16,
+            "bbox_count": 16,
+            "matched_count": 16,
+            "unmatched_images": 0,
+            "unmatched_csvs": 0,
+            "total_leaves": 0,
+            "valid_leaves": 0,
+            "invalid_leaves": 0,
+            "mean_leaves": 0.0,
+            "median_leaves": 0.0,
+            "min_leaves": 0,
+            "max_leaves": 0,
+            "unique_dimensions": [
+                "3108x2324"
+            ],
+            "dimension_counts": {
+                "3108x2324": 16
+            },
+            "suitability": "NOT SUITABLE FOR CURRENT YOLO TASK (Multi-plant tray bboxes, 8-column format)"
+        },
+        "Tray/Ara2013-Canon": {
+            "rgb_count": 27,
+            "bbox_count": 27,
+            "matched_count": 27,
+            "unmatched_images": 0,
+            "unmatched_csvs": 0,
+            "total_leaves": 0,
+            "valid_leaves": 0,
+            "invalid_leaves": 0,
+            "mean_leaves": 0.0,
+            "median_leaves": 0.0,
+            "min_leaves": 0,
+            "max_leaves": 0,
+            "unique_dimensions": [
+                "3108x2324"
+            ],
+            "dimension_counts": {
+                "3108x2324": 27
+            },
+            "suitability": "NOT SUITABLE FOR CURRENT YOLO TASK (Multi-plant tray bboxes, 8-column format)"
+        },
+        "Tray/Ara2013-RPi": {
+            "rgb_count": 27,
+            "bbox_count": 27,
+            "matched_count": 27,
+            "unmatched_images": 0,
+            "unmatched_csvs": 0,
+            "total_leaves": 0,
+            "valid_leaves": 0,
+            "invalid_leaves": 0,
+            "mean_leaves": 0.0,
+            "median_leaves": 0.0,
+            "min_leaves": 0,
+            "max_leaves": 0,
+            "unique_dimensions": [
+                "1647x1158"
+            ],
+            "dimension_counts": {
+                "1647x1158": 27
+            },
+            "suitability": "NOT SUITABLE FOR CURRENT YOLO TASK (Multi-plant tray bboxes, 8-column format)"
+        }
+    },
+    "invalid_records": [
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant003_rgb.png",
+            "csv": "ara2012_plant003_bbox.csv",
+            "leaf_id": 9,
+            "error": "Boundary clip overflow: x4=247.0 (W=245)",
+            "coords": [
+                225,
+                14,
+                129,
+                56,
+                151,
+                107,
+                247,
+                64
+            ],
+            "dimensions": "245x264"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant013_rgb.png",
+            "csv": "ara2012_plant013_bbox.csv",
+            "leaf_id": 10,
+            "error": "Boundary clip overflow: x2=-1.0 (W=273)",
+            "coords": [
+                26,
+                53,
+                -1,
+                101,
+                127,
+                172,
+                154,
+                124
+            ],
+            "dimensions": "273x253"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant014_rgb.png",
+            "csv": "ara2012_plant014_bbox.csv",
+            "leaf_id": 12,
+            "error": "Boundary clip overflow: y1=-1.0 (H=321)",
+            "coords": [
+                82,
+                -1,
+                49,
+                48,
+                148,
+                114,
+                181,
+                65
+            ],
+            "dimensions": "313x321"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant015_rgb.png",
+            "csv": "ara2012_plant015_bbox.csv",
+            "leaf_id": 12,
+            "error": "Boundary clip overflow: y1=-2.0 (H=320)",
+            "coords": [
+                241,
+                -2,
+                180,
+                129,
+                239,
+                157,
+                300,
+                26
+            ],
+            "dimensions": "337x320"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant017_rgb.png",
+            "csv": "ara2012_plant017_bbox.csv",
+            "leaf_id": 10,
+            "error": "Boundary clip overflow: x2=-2.0 (W=281)",
+            "coords": [
+                27,
+                51,
+                -2,
+                102,
+                125,
+                176,
+                154,
+                125
+            ],
+            "dimensions": "281x259"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant019_rgb.png",
+            "csv": "ara2012_plant019_bbox.csv",
+            "leaf_id": 12,
+            "error": "Boundary clip overflow: y1=-2.0 (H=343)",
+            "coords": [
+                80,
+                -2,
+                36,
+                38,
+                129,
+                142,
+                173,
+                102
+            ],
+            "dimensions": "351x343"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant021_rgb.png",
+            "csv": "ara2012_plant021_bbox.csv",
+            "leaf_id": 9,
+            "error": "Boundary clip overflow: x2=-3.0 (W=288)",
+            "coords": [
+                40,
+                41,
+                -3,
+                83,
+                101,
+                187,
+                144,
+                145
+            ],
+            "dimensions": "288x272"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant023_rgb.png",
+            "csv": "ara2012_plant023_bbox.csv",
+            "leaf_id": 7,
+            "error": "Boundary clip overflow: x2=-2.0 (W=407)",
+            "coords": [
+                148,
+                172,
+                -2,
+                296,
+                38,
+                345,
+                188,
+                221
+            ],
+            "dimensions": "407x369"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant024_rgb.png",
+            "csv": "ara2012_plant024_bbox.csv",
+            "leaf_id": 5,
+            "error": "Boundary clip overflow: x2=-3.0 (W=370)",
+            "coords": [
+                123,
+                152,
+                -3,
+                262,
+                38,
+                308,
+                163,
+                198
+            ],
+            "dimensions": "370x371"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant026_rgb.png",
+            "csv": "ara2012_plant026_bbox.csv",
+            "leaf_id": 6,
+            "error": "Boundary clip overflow: y1=-3.0 (H=377)",
+            "coords": [
+                98,
+                -3,
+                50,
+                38,
+                147,
+                151,
+                194,
+                110
+            ],
+            "dimensions": "384x377"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant030_rgb.png",
+            "csv": "ara2012_plant030_bbox.csv",
+            "leaf_id": 6,
+            "error": "Boundary clip overflow: x4=265.0 (W=260)",
+            "coords": [
+                213,
+                1,
+                154,
+                126,
+                205,
+                150,
+                265,
+                26
+            ],
+            "dimensions": "260x271"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant031_rgb.png",
+            "csv": "ara2012_plant031_bbox.csv",
+            "leaf_id": 11,
+            "error": "Boundary clip overflow: y3=359.0 (H=358)",
+            "coords": [
+                168,
+                228,
+                118,
+                338,
+                164,
+                359,
+                214,
+                249
+            ],
+            "dimensions": "364x358"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant032_rgb.png",
+            "csv": "ara2012_plant032_bbox.csv",
+            "leaf_id": 9,
+            "error": "Boundary clip overflow: x2=-3.0 (W=296)",
+            "coords": [
+                43,
+                41,
+                -3,
+                87,
+                102,
+                191,
+                148,
+                146
+            ],
+            "dimensions": "296x273"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant032_rgb.png",
+            "csv": "ara2012_plant032_bbox.csv",
+            "leaf_id": 12,
+            "error": "Boundary clip overflow: x4=301.0 (W=296)",
+            "coords": [
+                247,
+                38,
+                174,
+                154,
+                228,
+                188,
+                301,
+                72
+            ],
+            "dimensions": "296x273"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant033_rgb.png",
+            "csv": "ara2012_plant033_bbox.csv",
+            "leaf_id": 16,
+            "error": "Boundary clip overflow: y3=343.0 (H=341)",
+            "coords": [
+                268,
+                179,
+                207,
+                206,
+                267,
+                343,
+                328,
+                317
+            ],
+            "dimensions": "330x341"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant034_rgb.png",
+            "csv": "ara2012_plant034_bbox.csv",
+            "leaf_id": 2,
+            "error": "Boundary clip overflow: x4=328.0 (W=326)",
+            "coords": [
+                300,
+                57,
+                201,
+                112,
+                228,
+                162,
+                328,
+                106
+            ],
+            "dimensions": "326x343"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant035_rgb.png",
+            "csv": "ara2012_plant035_bbox.csv",
+            "leaf_id": 18,
+            "error": "Boundary clip overflow: x2=-1.0 (W=420)",
+            "coords": [
+                156,
+                191,
+                -1,
+                302,
+                36,
+                355,
+                194,
+                244
+            ],
+            "dimensions": "420x386"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant036_rgb.png",
+            "csv": "ara2012_plant036_bbox.csv",
+            "leaf_id": 2,
+            "error": "Boundary clip overflow: x4=398.0 (W=396)",
+            "coords": [
+                366,
+                131,
+                257,
+                208,
+                289,
+                253,
+                398,
+                176
+            ],
+            "dimensions": "396x356"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant036_rgb.png",
+            "csv": "ara2012_plant036_bbox.csv",
+            "leaf_id": 16,
+            "error": "Boundary clip overflow: y3=361.0 (H=356)",
+            "coords": [
+                137,
+                211,
+                65,
+                328,
+                118,
+                361,
+                190,
+                244
+            ],
+            "dimensions": "396x356"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant037_rgb.png",
+            "csv": "ara2012_plant037_bbox.csv",
+            "leaf_id": 7,
+            "error": "Boundary clip overflow: x2=-5.0 (W=279)",
+            "coords": [
+                29,
+                13,
+                -5,
+                62,
+                107,
+                140,
+                141,
+                91
+            ],
+            "dimensions": "279x264"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant038_rgb.png",
+            "csv": "ara2012_plant038_bbox.csv",
+            "leaf_id": 4,
+            "error": "Boundary clip overflow: y3=304.0 (H=295), x4=357.0 (W=355)",
+            "coords": [
+                260,
+                150,
+                208,
+                196,
+                305,
+                304,
+                357,
+                258
+            ],
+            "dimensions": "355x295"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant039_rgb.png",
+            "csv": "ara2012_plant039_bbox.csv",
+            "leaf_id": 17,
+            "error": "Boundary clip overflow: x4=417.0 (W=415)",
+            "coords": [
+                374,
+                118,
+                234,
+                231,
+                277,
+                284,
+                417,
+                172
+            ],
+            "dimensions": "415x410"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant040_rgb.png",
+            "csv": "ara2012_plant040_bbox.csv",
+            "leaf_id": 1,
+            "error": "Boundary clip overflow: y3=324.0 (H=323)",
+            "coords": [
+                221,
+                222,
+                197,
+                280,
+                303,
+                324,
+                327,
+                266
+            ],
+            "dimensions": "385x323"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant041_rgb.png",
+            "csv": "ara2012_plant041_bbox.csv",
+            "leaf_id": 1,
+            "error": "Boundary clip overflow: x4=348.0 (W=346)",
+            "coords": [
+                301,
+                19,
+                183,
+                137,
+                230,
+                184,
+                348,
+                66
+            ],
+            "dimensions": "346x312"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant041_rgb.png",
+            "csv": "ara2012_plant041_bbox.csv",
+            "leaf_id": 3,
+            "error": "Boundary clip overflow: y1=-2.0 (H=312)",
+            "coords": [
+                111,
+                -2,
+                72,
+                43,
+                162,
+                119,
+                200,
+                74
+            ],
+            "dimensions": "346x312"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant041_rgb.png",
+            "csv": "ara2012_plant041_bbox.csv",
+            "leaf_id": 7,
+            "error": "Boundary clip overflow: x2=-1.0 (W=346)",
+            "coords": [
+                118,
+                98,
+                -1,
+                180,
+                32,
+                226,
+                150,
+                144
+            ],
+            "dimensions": "346x312"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant044_rgb.png",
+            "csv": "ara2012_plant044_bbox.csv",
+            "leaf_id": 12,
+            "error": "Boundary clip overflow: x4=265.0 (W=263)",
+            "coords": [
+                211,
+                0,
+                160,
+                121,
+                214,
+                144,
+                265,
+                22
+            ],
+            "dimensions": "263x266"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant045_rgb.png",
+            "csv": "ara2012_plant045_bbox.csv",
+            "leaf_id": 9,
+            "error": "Boundary clip overflow: x4=324.0 (W=319)",
+            "coords": [
+                280,
+                49,
+                172,
+                158,
+                216,
+                202,
+                324,
+                93
+            ],
+            "dimensions": "319x285"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant045_rgb.png",
+            "csv": "ara2012_plant045_bbox.csv",
+            "leaf_id": 10,
+            "error": "Boundary clip overflow: x2=-3.0 (W=319)",
+            "coords": [
+                42,
+                48,
+                -3,
+                92,
+                100,
+                194,
+                144,
+                150
+            ],
+            "dimensions": "319x285"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant047_rgb.png",
+            "csv": "ara2012_plant047_bbox.csv",
+            "leaf_id": 16,
+            "error": "Boundary clip overflow: y3=357.0 (H=353), x4=340.0 (W=337)",
+            "coords": [
+                253,
+                183,
+                197,
+                219,
+                285,
+                357,
+                340,
+                322
+            ],
+            "dimensions": "337x353"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant048_rgb.png",
+            "csv": "ara2012_plant048_bbox.csv",
+            "leaf_id": 2,
+            "error": "Boundary clip overflow: y1=-1.0 (H=347)",
+            "coords": [
+                226,
+                -1,
+                151,
+                140,
+                202,
+                167,
+                277,
+                26
+            ],
+            "dimensions": "329x347"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant049_rgb.png",
+            "csv": "ara2012_plant049_bbox.csv",
+            "leaf_id": 15,
+            "error": "Boundary clip overflow: x4=342.0 (W=340)",
+            "coords": [
+                299,
+                65,
+                207,
+                156,
+                250,
+                199,
+                342,
+                108
+            ],
+            "dimensions": "340x312"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant050_rgb.png",
+            "csv": "ara2012_plant050_bbox.csv",
+            "leaf_id": 16,
+            "error": "Boundary clip overflow: x2=-2.0 (W=426)",
+            "coords": [
+                160,
+                186,
+                -2,
+                304,
+                37,
+                357,
+                199,
+                239
+            ],
+            "dimensions": "426x391"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant051_rgb.png",
+            "csv": "ara2012_plant051_bbox.csv",
+            "leaf_id": 2,
+            "error": "Boundary clip overflow: x4=409.0 (W=408)",
+            "coords": [
+                376,
+                134,
+                282,
+                198,
+                315,
+                246,
+                409,
+                182
+            ],
+            "dimensions": "408x368"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant051_rgb.png",
+            "csv": "ara2012_plant051_bbox.csv",
+            "leaf_id": 17,
+            "error": "Boundary clip overflow: y3=372.0 (H=368)",
+            "coords": [
+                142,
+                223,
+                70,
+                339,
+                122,
+                372,
+                195,
+                256
+            ],
+            "dimensions": "408x368"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant052_rgb.png",
+            "csv": "ara2012_plant052_bbox.csv",
+            "leaf_id": 2,
+            "error": "Boundary clip overflow: y3=318.0 (H=310), x4=369.0 (W=366)",
+            "coords": [
+                268,
+                161,
+                216,
+                209,
+                317,
+                318,
+                369,
+                271
+            ],
+            "dimensions": "366x310"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant053_rgb.png",
+            "csv": "ara2012_plant053_bbox.csv",
+            "leaf_id": 9,
+            "error": "Boundary clip overflow: y1=-4.0 (H=384)",
+            "coords": [
+                106,
+                -4,
+                61,
+                43,
+                178,
+                156,
+                223,
+                109
+            ],
+            "dimensions": "372x384"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant054_rgb.png",
+            "csv": "ara2012_plant054_bbox.csv",
+            "leaf_id": 4,
+            "error": "Boundary clip overflow: y1=-2.0 (H=390)",
+            "coords": [
+                120,
+                -2,
+                64,
+                29,
+                142,
+                171,
+                198,
+                140
+            ],
+            "dimensions": "406x390"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant054_rgb.png",
+            "csv": "ara2012_plant054_bbox.csv",
+            "leaf_id": 15,
+            "error": "Boundary clip overflow: x2=-2.0 (W=406)",
+            "coords": [
+                154,
+                139,
+                -2,
+                246,
+                39,
+                306,
+                195,
+                199
+            ],
+            "dimensions": "406x390"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant058_rgb.png",
+            "csv": "ara2012_plant058_bbox.csv",
+            "leaf_id": 7,
+            "error": "Boundary clip overflow: x4=329.0 (W=322)",
+            "coords": [
+                282,
+                47,
+                173,
+                170,
+                220,
+                212,
+                329,
+                89
+            ],
+            "dimensions": "322x296"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant058_rgb.png",
+            "csv": "ara2012_plant058_bbox.csv",
+            "leaf_id": 11,
+            "error": "Boundary clip overflow: x2=-6.0 (W=322)",
+            "coords": [
+                41,
+                51,
+                -6,
+                94,
+                81,
+                187,
+                128,
+                143
+            ],
+            "dimensions": "322x296"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant060_rgb.png",
+            "csv": "ara2012_plant060_bbox.csv",
+            "leaf_id": 2,
+            "error": "Boundary clip overflow: y3=365.0 (H=363)",
+            "coords": [
+                265,
+                191,
+                207,
+                223,
+                284,
+                365,
+                342,
+                334
+            ],
+            "dimensions": "343x363"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant060_rgb.png",
+            "csv": "ara2012_plant060_bbox.csv",
+            "leaf_id": 10,
+            "error": "Boundary clip overflow: y1=-1.0 (H=363)",
+            "coords": [
+                142,
+                -1,
+                91,
+                42,
+                187,
+                159,
+                239,
+                117
+            ],
+            "dimensions": "343x363"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant061_rgb.png",
+            "csv": "ara2012_plant061_bbox.csv",
+            "leaf_id": 1,
+            "error": "Boundary clip overflow: y1=-1.0 (H=353)",
+            "coords": [
+                235,
+                -1,
+                140,
+                123,
+                187,
+                158,
+                281,
+                35
+            ],
+            "dimensions": "330x353"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant062_rgb.png",
+            "csv": "ara2012_plant062_bbox.csv",
+            "leaf_id": 1,
+            "error": "Boundary clip overflow: y3=324.0 (H=322)",
+            "coords": [
+                193,
+                198,
+                160,
+                247,
+                275,
+                324,
+                308,
+                275
+            ],
+            "dimensions": "354x322"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant062_rgb.png",
+            "csv": "ara2012_plant062_bbox.csv",
+            "leaf_id": 8,
+            "error": "Boundary clip overflow: x4=355.0 (W=354)",
+            "coords": [
+                332,
+                76,
+                205,
+                129,
+                228,
+                184,
+                355,
+                131
+            ],
+            "dimensions": "354x322"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant063_rgb.png",
+            "csv": "ara2012_plant063_bbox.csv",
+            "leaf_id": 9,
+            "error": "Boundary clip overflow: x2=-3.0 (W=417)",
+            "coords": [
+                148,
+                193,
+                -3,
+                308,
+                38,
+                361,
+                189,
+                246
+            ],
+            "dimensions": "417x400"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant064_rgb.png",
+            "csv": "ara2012_plant064_bbox.csv",
+            "leaf_id": 5,
+            "error": "Boundary clip overflow: y3=377.0 (H=373)",
+            "coords": [
+                139,
+                229,
+                65,
+                343,
+                118,
+                377,
+                192,
+                264
+            ],
+            "dimensions": "409x373"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant064_rgb.png",
+            "csv": "ara2012_plant064_bbox.csv",
+            "leaf_id": 11,
+            "error": "Boundary clip overflow: x4=411.0 (W=409)",
+            "coords": [
+                378,
+                136,
+                279,
+                201,
+                311,
+                251,
+                411,
+                186
+            ],
+            "dimensions": "409x373"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant065_rgb.png",
+            "csv": "ara2012_plant065_bbox.csv",
+            "leaf_id": 10,
+            "error": "Boundary clip overflow: x2=-4.0 (W=307)",
+            "coords": [
+                30,
+                14,
+                -4,
+                66,
+                116,
+                146,
+                151,
+                94
+            ],
+            "dimensions": "307x295"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant066_rgb.png",
+            "csv": "ara2012_plant066_bbox.csv",
+            "leaf_id": 2,
+            "error": "Boundary clip overflow: y1=-3.0 (H=388)",
+            "coords": [
+                219,
+                -3,
+                157,
+                79,
+                215,
+                124,
+                277,
+                42
+            ],
+            "dimensions": "390x388"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant066_rgb.png",
+            "csv": "ara2012_plant066_bbox.csv",
+            "leaf_id": 4,
+            "error": "Boundary clip overflow: x2=-2.0 (W=390)",
+            "coords": [
+                142,
+                153,
+                -2,
+                257,
+                35,
+                307,
+                178,
+                203
+            ],
+            "dimensions": "390x388"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant067_rgb.png",
+            "csv": "ara2012_plant067_bbox.csv",
+            "leaf_id": 11,
+            "error": "Boundary clip overflow: y1=-5.0 (H=384)",
+            "coords": [
+                115,
+                -5,
+                67,
+                39,
+                174,
+                155,
+                222,
+                111
+            ],
+            "dimensions": "373x384"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant068_rgb.png",
+            "csv": "ara2012_plant068_bbox.csv",
+            "leaf_id": 5,
+            "error": "Boundary clip overflow: y1=-1.0 (H=403)",
+            "coords": [
+                119,
+                -1,
+                62,
+                30,
+                144,
+                180,
+                202,
+                149
+            ],
+            "dimensions": "411x403"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant069_rgb.png",
+            "csv": "ara2012_plant069_bbox.csv",
+            "leaf_id": 3,
+            "error": "Boundary clip overflow: y3=432.0 (H=429)",
+            "coords": [
+                211,
+                267,
+                133,
+                400,
+                187,
+                432,
+                266,
+                299
+            ],
+            "dimensions": "434x429"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant074_rgb.png",
+            "csv": "ara2012_plant074_bbox.csv",
+            "leaf_id": 6,
+            "error": "Boundary clip overflow: x4=285.0 (W=276)",
+            "coords": [
+                238,
+                2,
+                151,
+                117,
+                197,
+                152,
+                285,
+                37
+            ],
+            "dimensions": "276x291"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant075_rgb.png",
+            "csv": "ara2012_plant075_bbox.csv",
+            "leaf_id": 1,
+            "error": "Boundary clip overflow: y3=397.0 (H=396)",
+            "coords": [
+                163,
+                242,
+                111,
+                376,
+                165,
+                397,
+                217,
+                264
+            ],
+            "dimensions": "361x396"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant075_rgb.png",
+            "csv": "ara2012_plant075_bbox.csv",
+            "leaf_id": 13,
+            "error": "Boundary clip overflow: x2=-7.0 (W=361)",
+            "coords": [
+                37,
+                97,
+                -7,
+                151,
+                100,
+                238,
+                144,
+                185
+            ],
+            "dimensions": "361x396"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant076_rgb.png",
+            "csv": "ara2012_plant076_bbox.csv",
+            "leaf_id": 9,
+            "error": "Boundary clip overflow: x4=335.0 (W=329)",
+            "coords": [
+                288,
+                41,
+                188,
+                162,
+                235,
+                202,
+                335,
+                81
+            ],
+            "dimensions": "329x301"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant076_rgb.png",
+            "csv": "ara2012_plant076_bbox.csv",
+            "leaf_id": 10,
+            "error": "Boundary clip overflow: x2=-7.0 (W=329)",
+            "coords": [
+                37,
+                51,
+                -7,
+                98,
+                80,
+                180,
+                124,
+                132
+            ],
+            "dimensions": "329x301"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant078_rgb.png",
+            "csv": "ara2012_plant078_bbox.csv",
+            "leaf_id": 1,
+            "error": "Boundary clip overflow: y3=372.0 (H=369)",
+            "coords": [
+                268,
+                181,
+                210,
+                213,
+                299,
+                372,
+                356,
+                340
+            ],
+            "dimensions": "358x369"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant078_rgb.png",
+            "csv": "ara2012_plant078_bbox.csv",
+            "leaf_id": 16,
+            "error": "Boundary clip overflow: y1=-2.0 (H=369)",
+            "coords": [
+                153,
+                -2,
+                98,
+                42,
+                196,
+                164,
+                251,
+                121
+            ],
+            "dimensions": "358x369"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant079_rgb.png",
+            "csv": "ara2012_plant079_bbox.csv",
+            "leaf_id": 18,
+            "error": "Boundary clip overflow: x4=329.0 (W=328)",
+            "coords": [
+                290,
+                60,
+                206,
+                134,
+                245,
+                178,
+                329,
+                103
+            ],
+            "dimensions": "328x359"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant080_rgb.png",
+            "csv": "ara2012_plant080_bbox.csv",
+            "leaf_id": 5,
+            "error": "Boundary clip overflow: x4=360.0 (W=359)",
+            "coords": [
+                318,
+                69,
+                221,
+                157,
+                264,
+                204,
+                360,
+                116
+            ],
+            "dimensions": "359x328"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant080_rgb.png",
+            "csv": "ara2012_plant080_bbox.csv",
+            "leaf_id": 8,
+            "error": "Boundary clip overflow: y3=330.0 (H=328)",
+            "coords": [
+                192,
+                199,
+                158,
+                248,
+                276,
+                330,
+                310,
+                281
+            ],
+            "dimensions": "359x328"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant081_rgb.png",
+            "csv": "ara2012_plant081_bbox.csv",
+            "leaf_id": 9,
+            "error": "Boundary clip overflow: y3=382.0 (H=379)",
+            "coords": [
+                145,
+                234,
+                70,
+                347,
+                122,
+                382,
+                198,
+                269
+            ],
+            "dimensions": "417x379"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant082_rgb.png",
+            "csv": "ara2012_plant082_bbox.csv",
+            "leaf_id": 11,
+            "error": "Boundary clip overflow: x2=-1.0 (W=319)",
+            "coords": [
+                106,
+                118,
+                -1,
+                225,
+                31,
+                257,
+                138,
+                150
+            ],
+            "dimensions": "319x305"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant082_rgb.png",
+            "csv": "ara2012_plant082_bbox.csv",
+            "leaf_id": 13,
+            "error": "Boundary clip overflow: x2=-2.0 (W=319)",
+            "coords": [
+                35,
+                12,
+                -2,
+                64,
+                117,
+                146,
+                153,
+                94
+            ],
+            "dimensions": "319x305"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant083_rgb.png",
+            "csv": "ara2012_plant083_bbox.csv",
+            "leaf_id": 2,
+            "error": "Boundary clip overflow: y1=-1.0 (H=392)",
+            "coords": [
+                218,
+                -1,
+                161,
+                70,
+                220,
+                118,
+                277,
+                47
+            ],
+            "dimensions": "396x392"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant084_rgb.png",
+            "csv": "ara2012_plant084_bbox.csv",
+            "leaf_id": 3,
+            "error": "Boundary clip overflow: y1=-4.0 (H=392)",
+            "coords": [
+                120,
+                -4,
+                72,
+                44,
+                183,
+                153,
+                230,
+                105
+            ],
+            "dimensions": "377x392"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant085_rgb.png",
+            "csv": "ara2012_plant085_bbox.csv",
+            "leaf_id": 4,
+            "error": "Boundary clip overflow: y1=-3.0 (H=410)",
+            "coords": [
+                132,
+                -3,
+                71,
+                27,
+                144,
+                175,
+                206,
+                144
+            ],
+            "dimensions": "430x410"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant085_rgb.png",
+            "csv": "ara2012_plant085_bbox.csv",
+            "leaf_id": 15,
+            "error": "Boundary clip overflow: x2=-3.0 (W=430)",
+            "coords": [
+                169,
+                148,
+                -3,
+                251,
+                37,
+                317,
+                208,
+                214
+            ],
+            "dimensions": "430x410"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant086_rgb.png",
+            "csv": "ara2012_plant086_bbox.csv",
+            "leaf_id": 11,
+            "error": "Boundary clip overflow: y3=438.0 (H=437)",
+            "coords": [
+                220,
+                263,
+                141,
+                407,
+                196,
+                438,
+                275,
+                293
+            ],
+            "dimensions": "441x437"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant088_rgb.png",
+            "csv": "ara2012_plant088_bbox.csv",
+            "leaf_id": 8,
+            "error": "Boundary clip overflow: y1=-2.0 (H=338)",
+            "coords": [
+                128,
+                -2,
+                87,
+                48,
+                174,
+                118,
+                214,
+                68
+            ],
+            "dimensions": "380x338"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant091_rgb.png",
+            "csv": "ara2012_plant091_bbox.csv",
+            "leaf_id": 13,
+            "error": "Boundary clip overflow: x4=290.0 (W=282)",
+            "coords": [
+                257,
+                6,
+                126,
+                91,
+                159,
+                142,
+                290,
+                58
+            ],
+            "dimensions": "282x297"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant092_rgb.png",
+            "csv": "ara2012_plant092_bbox.csv",
+            "leaf_id": 15,
+            "error": "Boundary clip overflow: x2=-4.0 (W=372)",
+            "coords": [
+                49,
+                101,
+                -4,
+                152,
+                99,
+                257,
+                151,
+                206
+            ],
+            "dimensions": "372x417"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant093_rgb.png",
+            "csv": "ara2012_plant093_bbox.csv",
+            "leaf_id": 9,
+            "error": "Boundary clip overflow: x2=-6.0 (W=350)",
+            "coords": [
+                33,
+                56,
+                -6,
+                108,
+                102,
+                186,
+                140,
+                134
+            ],
+            "dimensions": "350x309"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant093_rgb.png",
+            "csv": "ara2012_plant093_bbox.csv",
+            "leaf_id": 11,
+            "error": "Boundary clip overflow: x4=356.0 (W=350)",
+            "coords": [
+                314,
+                52,
+                193,
+                173,
+                235,
+                214,
+                356,
+                94
+            ],
+            "dimensions": "350x309"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant095_rgb.png",
+            "csv": "ara2012_plant095_bbox.csv",
+            "leaf_id": 10,
+            "error": "Boundary clip overflow: y3=385.0 (H=381), x4=375.0 (W=372)",
+            "coords": [
+                288,
+                205,
+                230,
+                240,
+                316,
+                385,
+                375,
+                351
+            ],
+            "dimensions": "372x381"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant095_rgb.png",
+            "csv": "ara2012_plant095_bbox.csv",
+            "leaf_id": 19,
+            "error": "Boundary clip overflow: y1=-1.0 (H=381)",
+            "coords": [
+                170,
+                -1,
+                112,
+                36,
+                200,
+                177,
+                259,
+                141
+            ],
+            "dimensions": "372x381"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant097_rgb.png",
+            "csv": "ara2012_plant097_bbox.csv",
+            "leaf_id": 5,
+            "error": "Boundary clip overflow: x4=365.0 (W=362)",
+            "coords": [
+                339,
+                72,
+                194,
+                139,
+                220,
+                194,
+                365,
+                127
+            ],
+            "dimensions": "362x331"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant097_rgb.png",
+            "csv": "ara2012_plant097_bbox.csv",
+            "leaf_id": 8,
+            "error": "Boundary clip overflow: y3=333.0 (H=331)",
+            "coords": [
+                197,
+                202,
+                162,
+                250,
+                279,
+                333,
+                314,
+                285
+            ],
+            "dimensions": "362x331"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant098_rgb.png",
+            "csv": "ara2012_plant098_bbox.csv",
+            "leaf_id": 9,
+            "error": "Boundary clip overflow: x2=-5.0 (W=438)",
+            "coords": [
+                159,
+                214,
+                -5,
+                323,
+                32,
+                379,
+                196,
+                269
+            ],
+            "dimensions": "438x421"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant099_rgb.png",
+            "csv": "ara2012_plant099_bbox.csv",
+            "leaf_id": 18,
+            "error": "Boundary clip overflow: x4=429.0 (W=427)",
+            "coords": [
+                396,
+                137,
+                242,
+                223,
+                274,
+                282,
+                429,
+                196
+            ],
+            "dimensions": "427x404"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant101_rgb.png",
+            "csv": "ara2012_plant101_bbox.csv",
+            "leaf_id": 15,
+            "error": "Boundary clip overflow: x2=-1.0 (W=448)",
+            "coords": [
+                173,
+                161,
+                -1,
+                244,
+                33,
+                315,
+                206,
+                232
+            ],
+            "dimensions": "448x424"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant101_rgb.png",
+            "csv": "ara2012_plant101_bbox.csv",
+            "leaf_id": 19,
+            "error": "Boundary clip overflow: y1=-4.0 (H=424)",
+            "coords": [
+                127,
+                -4,
+                73,
+                38,
+                176,
+                169,
+                229,
+                127
+            ],
+            "dimensions": "448x424"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant102_rgb.png",
+            "csv": "ara2012_plant102_bbox.csv",
+            "leaf_id": 12,
+            "error": "Boundary clip overflow: y3=444.0 (H=442)",
+            "coords": [
+                220,
+                276,
+                145,
+                412,
+                203,
+                444,
+                278,
+                308
+            ],
+            "dimensions": "450x442"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant103_rgb.png",
+            "csv": "ara2012_plant103_bbox.csv",
+            "leaf_id": 12,
+            "error": "Boundary clip overflow: y3=376.0 (H=373)",
+            "coords": [
+                259,
+                182,
+                199,
+                210,
+                278,
+                376,
+                338,
+                348
+            ],
+            "dimensions": "413x373"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant106_rgb.png",
+            "csv": "ara2012_plant106_bbox.csv",
+            "leaf_id": 3,
+            "error": "Boundary clip overflow: x4=292.0 (W=282)",
+            "coords": [
+                254,
+                4,
+                146,
+                92,
+                184,
+                139,
+                292,
+                51
+            ],
+            "dimensions": "282x303"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant107_rgb.png",
+            "csv": "ara2012_plant107_bbox.csv",
+            "leaf_id": 7,
+            "error": "Boundary clip overflow: x2=-3.0 (W=375)",
+            "coords": [
+                47,
+                107,
+                -3,
+                160,
+                116,
+                272,
+                166,
+                219
+            ],
+            "dimensions": "375x426"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant109_rgb.png",
+            "csv": "ara2012_plant109_bbox.csv",
+            "leaf_id": 11,
+            "error": "Boundary clip overflow: y3=392.0 (H=387), x4=384.0 (W=378)",
+            "coords": [
+                271,
+                191,
+                216,
+                230,
+                330,
+                392,
+                384,
+                354
+            ],
+            "dimensions": "378x387"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant111_rgb.png",
+            "csv": "ara2012_plant111_bbox.csv",
+            "leaf_id": 1,
+            "error": "Boundary clip overflow: y3=337.0 (H=334)",
+            "coords": [
+                198,
+                198,
+                161,
+                246,
+                278,
+                337,
+                315,
+                289
+            ],
+            "dimensions": "363x334"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant111_rgb.png",
+            "csv": "ara2012_plant111_bbox.csv",
+            "leaf_id": 5,
+            "error": "Boundary clip overflow: y1=-1.0 (H=334)",
+            "coords": [
+                198,
+                -1,
+                129,
+                146,
+                189,
+                174,
+                258,
+                26
+            ],
+            "dimensions": "363x334"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant111_rgb.png",
+            "csv": "ara2012_plant111_bbox.csv",
+            "leaf_id": 8,
+            "error": "Boundary clip overflow: x4=366.0 (W=363)",
+            "coords": [
+                340,
+                70,
+                201,
+                137,
+                227,
+                191,
+                366,
+                125
+            ],
+            "dimensions": "363x334"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant112_rgb.png",
+            "csv": "ara2012_plant112_bbox.csv",
+            "leaf_id": 3,
+            "error": "Boundary clip overflow: x2=-6.0 (W=444)",
+            "coords": [
+                153,
+                212,
+                -6,
+                328,
+                35,
+                383,
+                193,
+                268
+            ],
+            "dimensions": "444x426"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant113_rgb.png",
+            "csv": "ara2012_plant113_bbox.csv",
+            "leaf_id": 18,
+            "error": "Boundary clip overflow: x4=434.0 (W=431)",
+            "coords": [
+                398,
+                136,
+                253,
+                227,
+                289,
+                284,
+                434,
+                194
+            ],
+            "dimensions": "431x420"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant114_rgb.png",
+            "csv": "ara2012_plant114_bbox.csv",
+            "leaf_id": 1,
+            "error": "Boundary clip overflow: x2=-2.0 (W=345)",
+            "coords": [
+                118,
+                136,
+                -2,
+                233,
+                29,
+                271,
+                149,
+                174
+            ],
+            "dimensions": "345x339"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant115_rgb.png",
+            "csv": "ara2012_plant115_bbox.csv",
+            "leaf_id": 1,
+            "error": "Boundary clip overflow: x4=405.0 (W=400)",
+            "coords": [
+                248,
+                188,
+                210,
+                248,
+                368,
+                346,
+                405,
+                286
+            ],
+            "dimensions": "400x361"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant115_rgb.png",
+            "csv": "ara2012_plant115_bbox.csv",
+            "leaf_id": 14,
+            "error": "Boundary clip overflow: y1=-4.0 (H=361)",
+            "coords": [
+                319,
+                -4,
+                225,
+                139,
+                284,
+                177,
+                378,
+                34
+            ],
+            "dimensions": "400x361"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant116_rgb.png",
+            "csv": "ara2012_plant116_bbox.csv",
+            "leaf_id": 4,
+            "error": "Boundary clip overflow: y1=-2.0 (H=428)",
+            "coords": [
+                133,
+                -2,
+                77,
+                32,
+                186,
+                209,
+                242,
+                174
+            ],
+            "dimensions": "463x428"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant116_rgb.png",
+            "csv": "ara2012_plant116_bbox.csv",
+            "leaf_id": 14,
+            "error": "Boundary clip overflow: x2=-1.0 (W=463)",
+            "coords": [
+                189,
+                155,
+                -1,
+                243,
+                34,
+                317,
+                223,
+                230
+            ],
+            "dimensions": "463x428"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant117_rgb.png",
+            "csv": "ara2012_plant117_bbox.csv",
+            "leaf_id": 12,
+            "error": "Boundary clip overflow: y3=450.0 (H=447)",
+            "coords": [
+                227,
+                271,
+                136,
+                415,
+                193,
+                450,
+                283,
+                306
+            ],
+            "dimensions": "456x447"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant118_rgb.png",
+            "csv": "ara2012_plant118_bbox.csv",
+            "leaf_id": 12,
+            "error": "Boundary clip overflow: y3=385.0 (H=381)",
+            "coords": [
+                224,
+                207,
+                175,
+                253,
+                297,
+                385,
+                346,
+                339
+            ],
+            "dimensions": "418x381"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant119_rgb.png",
+            "csv": "ara2012_plant119_bbox.csv",
+            "leaf_id": 6,
+            "error": "Boundary clip overflow: x4=385.0 (W=384)",
+            "coords": [
+                340,
+                19,
+                225,
+                148,
+                270,
+                188,
+                385,
+                59
+            ],
+            "dimensions": "384x353"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant119_rgb.png",
+            "csv": "ara2012_plant119_bbox.csv",
+            "leaf_id": 17,
+            "error": "Boundary clip overflow: y1=-3.0 (H=353)",
+            "coords": [
+                143,
+                -3,
+                97,
+                42,
+                211,
+                157,
+                256,
+                112
+            ],
+            "dimensions": "384x353"
+        },
+        {
+            "subset": "Plant/Ara2012",
+            "image": "ara2012_plant119_rgb.png",
+            "csv": "ara2012_plant119_bbox.csv",
+            "leaf_id": 18,
+            "error": "Boundary clip overflow: y3=356.0 (H=353)",
+            "coords": [
+                283,
+                205,
+                231,
+                235,
+                299,
+                356,
+                352,
+                326
+            ],
+            "dimensions": "384x353"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant088_rgb.png",
+            "csv": "ara2013_plant088_bbox.csv",
+            "leaf_id": 4,
+            "error": "Boundary clip overflow: x2=-1.0 (W=221)",
+            "coords": [
+                68,
+                81,
+                -1,
+                165,
+                44,
+                202,
+                113,
+                118
+            ],
+            "dimensions": "221x229"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant096_rgb.png",
+            "csv": "ara2013_plant096_bbox.csv",
+            "leaf_id": 4,
+            "error": "Boundary clip overflow: x4=231.0 (W=230)",
+            "coords": [
+                168,
+                85,
+                131,
+                122,
+                194,
+                185,
+                231,
+                148
+            ],
+            "dimensions": "230x225"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant104_rgb.png",
+            "csv": "ara2013_plant104_bbox.csv",
+            "leaf_id": 6,
+            "error": "Boundary clip overflow: y1=-1.0 (H=256)",
+            "coords": [
+                195,
+                -1,
+                105,
+                63,
+                142,
+                115,
+                231,
+                51
+            ],
+            "dimensions": "243x256"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant104_rgb.png",
+            "csv": "ara2013_plant104_bbox.csv",
+            "leaf_id": 7,
+            "error": "Boundary clip overflow: y3=257.0 (H=256)",
+            "coords": [
+                138,
+                133,
+                95,
+                171,
+                172,
+                257,
+                215,
+                219
+            ],
+            "dimensions": "243x256"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant104_rgb.png",
+            "csv": "ara2013_plant104_bbox.csv",
+            "leaf_id": 12,
+            "error": "Boundary clip overflow: x2=-1.0 (W=243)",
+            "coords": [
+                84,
+                83,
+                -1,
+                168,
+                42,
+                211,
+                127,
+                126
+            ],
+            "dimensions": "243x256"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant109_rgb.png",
+            "csv": "ara2013_plant109_bbox.csv",
+            "leaf_id": 6,
+            "error": "Boundary clip overflow: y3=263.0 (H=261)",
+            "coords": [
+                154,
+                124,
+                104,
+                164,
+                183,
+                263,
+                233,
+                223
+            ],
+            "dimensions": "267x261"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant112_rgb.png",
+            "csv": "ara2013_plant112_bbox.csv",
+            "leaf_id": 2,
+            "error": "Boundary clip overflow: y1=-1.0 (H=249)",
+            "coords": [
+                184,
+                -1,
+                106,
+                69,
+                150,
+                117,
+                228,
+                47
+            ],
+            "dimensions": "249x249"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant112_rgb.png",
+            "csv": "ara2013_plant112_bbox.csv",
+            "leaf_id": 4,
+            "error": "Boundary clip overflow: x4=250.0 (W=249)",
+            "coords": [
+                189,
+                96,
+                148,
+                135,
+                209,
+                199,
+                250,
+                159
+            ],
+            "dimensions": "249x249"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant112_rgb.png",
+            "csv": "ara2013_plant112_bbox.csv",
+            "leaf_id": 11,
+            "error": "Boundary clip overflow: x2=-1.0 (W=249)",
+            "coords": [
+                89,
+                84,
+                -1,
+                171,
+                44,
+                217,
+                133,
+                130
+            ],
+            "dimensions": "249x249"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant118_rgb.png",
+            "csv": "ara2013_plant118_bbox.csv",
+            "leaf_id": 6,
+            "error": "Boundary clip overflow: y3=306.0 (H=303)",
+            "coords": [
+                164,
+                164,
+                113,
+                207,
+                196,
+                306,
+                247,
+                263
+            ],
+            "dimensions": "275x303"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant121_rgb.png",
+            "csv": "ara2013_plant121_bbox.csv",
+            "leaf_id": 3,
+            "error": "Boundary clip overflow: x4=259.0 (W=258)",
+            "coords": [
+                199,
+                109,
+                158,
+                148,
+                217,
+                211,
+                259,
+                173
+            ],
+            "dimensions": "258x284"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant123_rgb.png",
+            "csv": "ara2013_plant123_bbox.csv",
+            "leaf_id": 3,
+            "error": "Boundary clip overflow: y3=281.0 (H=280)",
+            "coords": [
+                112,
+                136,
+                42,
+                252,
+                91,
+                281,
+                161,
+                165
+            ],
+            "dimensions": "288x280"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant132_rgb.png",
+            "csv": "ara2013_plant132_bbox.csv",
+            "leaf_id": 5,
+            "error": "Boundary clip overflow: y1=-3.0 (H=253)",
+            "coords": [
+                57,
+                -3,
+                22,
+                34,
+                124,
+                129,
+                158,
+                93
+            ],
+            "dimensions": "266x253"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant134_rgb.png",
+            "csv": "ara2013_plant134_bbox.csv",
+            "leaf_id": 4,
+            "error": "Boundary clip overflow: x2=-1.0 (W=274)",
+            "coords": [
+                45,
+                63,
+                -1,
+                98,
+                77,
+                198,
+                122,
+                163
+            ],
+            "dimensions": "274x288"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant136_rgb.png",
+            "csv": "ara2013_plant136_bbox.csv",
+            "leaf_id": 10,
+            "error": "Boundary clip overflow: y3=142.0 (H=140)",
+            "coords": [
+                112,
+                37,
+                81,
+                72,
+                160,
+                142,
+                191,
+                108
+            ],
+            "dimensions": "194x140"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant140_rgb.png",
+            "csv": "ara2013_plant140_bbox.csv",
+            "leaf_id": 9,
+            "error": "Boundary clip overflow: x2=-1.0 (W=236)",
+            "coords": [
+                73,
+                82,
+                -1,
+                173,
+                41,
+                208,
+                116,
+                117
+            ],
+            "dimensions": "236x233"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant142_rgb.png",
+            "csv": "ara2013_plant142_bbox.csv",
+            "leaf_id": 5,
+            "error": "Boundary clip overflow: y1=-2.0 (H=246)",
+            "coords": [
+                47,
+                -2,
+                14,
+                45,
+                117,
+                117,
+                150,
+                70
+            ],
+            "dimensions": "288x246"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant142_rgb.png",
+            "csv": "ara2013_plant142_bbox.csv",
+            "leaf_id": 9,
+            "error": "Boundary clip overflow: x2=-1.0 (W=288)",
+            "coords": [
+                50,
+                108,
+                -1,
+                167,
+                43,
+                204,
+                93,
+                144
+            ],
+            "dimensions": "288x246"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant144_rgb.png",
+            "csv": "ara2013_plant144_bbox.csv",
+            "leaf_id": 12,
+            "error": "Boundary clip overflow: x2=-2.0 (W=288)",
+            "coords": [
+                40,
+                71,
+                -2,
+                112,
+                83,
+                198,
+                125,
+                157
+            ],
+            "dimensions": "288x288"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant146_rgb.png",
+            "csv": "ara2013_plant146_bbox.csv",
+            "leaf_id": 10,
+            "error": "Boundary clip overflow: y3=152.0 (H=149)",
+            "coords": [
+                134,
+                38,
+                100,
+                72,
+                180,
+                152,
+                214,
+                118
+            ],
+            "dimensions": "217x149"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant149_rgb.png",
+            "csv": "ara2013_plant149_bbox.csv",
+            "leaf_id": 5,
+            "error": "Boundary clip overflow: y3=245.0 (H=241)",
+            "coords": [
+                146,
+                128,
+                119,
+                179,
+                242,
+                245,
+                269,
+                194
+            ],
+            "dimensions": "270x241"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant152_rgb.png",
+            "csv": "ara2013_plant152_bbox.csv",
+            "leaf_id": 6,
+            "error": "Boundary clip overflow: y1=-3.0 (H=290), x2=-3.0 (W=301)",
+            "coords": [
+                34,
+                -3,
+                -3,
+                42,
+                142,
+                161,
+                179,
+                116
+            ],
+            "dimensions": "301x290"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant152_rgb.png",
+            "csv": "ara2013_plant152_bbox.csv",
+            "leaf_id": 9,
+            "error": "Boundary clip overflow: y3=291.0 (H=290)",
+            "coords": [
+                149,
+                177,
+                112,
+                208,
+                182,
+                291,
+                219,
+                259
+            ],
+            "dimensions": "301x290"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant154_rgb.png",
+            "csv": "ara2013_plant154_bbox.csv",
+            "leaf_id": 3,
+            "error": "Boundary clip overflow: y3=312.0 (H=310)",
+            "coords": [
+                131,
+                186,
+                94,
+                236,
+                199,
+                312,
+                236,
+                262
+            ],
+            "dimensions": "287x310"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant154_rgb.png",
+            "csv": "ara2013_plant154_bbox.csv",
+            "leaf_id": 8,
+            "error": "Boundary clip overflow: y1=-2.0 (H=310)",
+            "coords": [
+                235,
+                -2,
+                126,
+                170,
+                177,
+                202,
+                285,
+                30
+            ],
+            "dimensions": "287x310"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant154_rgb.png",
+            "csv": "ara2013_plant154_bbox.csv",
+            "leaf_id": 12,
+            "error": "Boundary clip overflow: x2=-3.0 (W=287)",
+            "coords": [
+                38,
+                94,
+                -3,
+                139,
+                81,
+                216,
+                122,
+                171
+            ],
+            "dimensions": "287x310"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant155_rgb.png",
+            "csv": "ara2013_plant155_bbox.csv",
+            "leaf_id": 10,
+            "error": "Boundary clip overflow: y3=164.0 (H=160)",
+            "coords": [
+                136,
+                42,
+                97,
+                74,
+                173,
+                164,
+                211,
+                131
+            ],
+            "dimensions": "213x160"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant158_rgb.png",
+            "csv": "ara2013_plant158_bbox.csv",
+            "leaf_id": 2,
+            "error": "Boundary clip overflow: x2=-1.0 (W=275)",
+            "coords": [
+                88,
+                76,
+                -1,
+                153,
+                31,
+                190,
+                120,
+                114
+            ],
+            "dimensions": "275x236"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant160_rgb.png",
+            "csv": "ara2013_plant160_bbox.csv",
+            "leaf_id": 6,
+            "error": "Boundary clip overflow: y1=-3.0 (H=278), x2=-2.0 (W=322)",
+            "coords": [
+                35,
+                -3,
+                -2,
+                44,
+                132,
+                151,
+                169,
+                105
+            ],
+            "dimensions": "322x278"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant160_rgb.png",
+            "csv": "ara2013_plant160_bbox.csv",
+            "leaf_id": 10,
+            "error": "Boundary clip overflow: y3=279.0 (H=278)",
+            "coords": [
+                158,
+                163,
+                123,
+                196,
+                202,
+                279,
+                236,
+                246
+            ],
+            "dimensions": "322x278"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant162_rgb.png",
+            "csv": "ara2013_plant162_bbox.csv",
+            "leaf_id": 9,
+            "error": "Boundary clip overflow: x2=-3.0 (W=298)",
+            "coords": [
+                33,
+                111,
+                -3,
+                163,
+                90,
+                227,
+                126,
+                174
+            ],
+            "dimensions": "298x315"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant162_rgb.png",
+            "csv": "ara2013_plant162_bbox.csv",
+            "leaf_id": 11,
+            "error": "Boundary clip overflow: y1=-1.0 (H=315)",
+            "coords": [
+                228,
+                -1,
+                137,
+                166,
+                189,
+                194,
+                280,
+                27
+            ],
+            "dimensions": "298x315"
+        },
+        {
+            "subset": "Plant/Ara2013-Canon",
+            "image": "ara2013_plant164_rgb.png",
+            "csv": "ara2013_plant164_bbox.csv",
+            "leaf_id": 9,
+            "error": "Boundary clip overflow: y3=181.0 (H=178)",
+            "coords": [
+                139,
+                49,
+                97,
+                79,
+                167,
+                181,
+                210,
+                152
+            ],
+            "dimensions": "212x178"
+        },
+        {
+            "subset": "Plant/Tobacco",
+            "image": "tobacco_plant026_rgb.png",
+            "csv": "tobacco_plant026_bbox.csv",
+            "leaf_id": 1,
+            "error": "Boundary clip overflow: y1=-7.0 (H=2048)",
+            "coords": [
+                1457,
+                -7,
+                1102,
+                303,
+                1460,
+                712,
+                1814,
+                402
+            ],
+            "dimensions": "2448x2048"
+        },
+        {
+            "subset": "Plant/Tobacco",
+            "image": "tobacco_plant041_rgb.png",
+            "csv": "tobacco_plant041_bbox.csv",
+            "leaf_id": 8,
+            "error": "Boundary clip overflow: y1=-49.0 (H=2048), x2=-119.0 (W=2448)",
+            "coords": [
+                816,
+                -49,
+                -119,
+                280,
+                231,
+                1277,
+                1166,
+                948
+            ],
+            "dimensions": "2448x2048"
+        },
+        {
+            "subset": "Plant/Tobacco",
+            "image": "tobacco_plant048_rgb.png",
+            "csv": "tobacco_plant048_bbox.csv",
+            "leaf_id": 5,
+            "error": "Boundary clip overflow: y3=2219.0 (H=2048)",
+            "coords": [
+                849,
+                701,
+                60,
+                1490,
+                789,
+                2219,
+                1578,
+                1430
+            ],
+            "dimensions": "2448x2048"
+        },
+        {
+            "subset": "Plant/Tobacco",
+            "image": "tobacco_plant062_rgb.png",
+            "csv": "tobacco_plant062_bbox.csv",
+            "leaf_id": 5,
+            "error": "Boundary clip overflow: x4=2509.0 (W=2448)",
+            "coords": [
+                1536,
+                840,
+                1382,
+                1785,
+                2355,
+                1943,
+                2509,
+                998
+            ],
+            "dimensions": "2448x2048"
+        },
+        {
+            "subset": "Plant/Tobacco",
+            "image": "tobacco_plant062_rgb.png",
+            "csv": "tobacco_plant062_bbox.csv",
+            "leaf_id": 6,
+            "error": "Boundary clip overflow: y1=-59.0 (H=2048)",
+            "coords": [
+                2195,
+                -59,
+                1501,
+                33,
+                1605,
+                823,
+                2299,
+                732
+            ],
+            "dimensions": "2448x2048"
+        },
+        {
+            "subset": "Tray/Ara2012",
+            "image": "ara2012_tray01_rgb.png",
+            "csv": "ara2012_tray01_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2012",
+            "image": "ara2012_tray02_rgb.png",
+            "csv": "ara2012_tray02_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2012",
+            "image": "ara2012_tray03_rgb.png",
+            "csv": "ara2012_tray03_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2012",
+            "image": "ara2012_tray04_rgb.png",
+            "csv": "ara2012_tray04_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2012",
+            "image": "ara2012_tray05_rgb.png",
+            "csv": "ara2012_tray05_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2012",
+            "image": "ara2012_tray06_rgb.png",
+            "csv": "ara2012_tray06_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2012",
+            "image": "ara2012_tray07_rgb.png",
+            "csv": "ara2012_tray07_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2012",
+            "image": "ara2012_tray08_rgb.png",
+            "csv": "ara2012_tray08_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2012",
+            "image": "ara2012_tray09_rgb.png",
+            "csv": "ara2012_tray09_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2012",
+            "image": "ara2012_tray10_rgb.png",
+            "csv": "ara2012_tray10_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2012",
+            "image": "ara2012_tray11_rgb.png",
+            "csv": "ara2012_tray11_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2012",
+            "image": "ara2012_tray12_rgb.png",
+            "csv": "ara2012_tray12_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2012",
+            "image": "ara2012_tray13_rgb.png",
+            "csv": "ara2012_tray13_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2012",
+            "image": "ara2012_tray14_rgb.png",
+            "csv": "ara2012_tray14_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2012",
+            "image": "ara2012_tray15_rgb.png",
+            "csv": "ara2012_tray15_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2012",
+            "image": "ara2012_tray16_rgb.png",
+            "csv": "ara2012_tray16_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray01_rgb.png",
+            "csv": "ara2013_tray01_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray02_rgb.png",
+            "csv": "ara2013_tray02_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray03_rgb.png",
+            "csv": "ara2013_tray03_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray04_rgb.png",
+            "csv": "ara2013_tray04_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray05_rgb.png",
+            "csv": "ara2013_tray05_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray06_rgb.png",
+            "csv": "ara2013_tray06_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray07_rgb.png",
+            "csv": "ara2013_tray07_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray08_rgb.png",
+            "csv": "ara2013_tray08_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray09_rgb.png",
+            "csv": "ara2013_tray09_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray10_rgb.png",
+            "csv": "ara2013_tray10_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray11_rgb.png",
+            "csv": "ara2013_tray11_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray12_rgb.png",
+            "csv": "ara2013_tray12_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray13_rgb.png",
+            "csv": "ara2013_tray13_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray14_rgb.png",
+            "csv": "ara2013_tray14_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray15_rgb.png",
+            "csv": "ara2013_tray15_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray16_rgb.png",
+            "csv": "ara2013_tray16_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray17_rgb.png",
+            "csv": "ara2013_tray17_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray18_rgb.png",
+            "csv": "ara2013_tray18_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray19_rgb.png",
+            "csv": "ara2013_tray19_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray20_rgb.png",
+            "csv": "ara2013_tray20_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray21_rgb.png",
+            "csv": "ara2013_tray21_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray22_rgb.png",
+            "csv": "ara2013_tray22_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray23_rgb.png",
+            "csv": "ara2013_tray23_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray24_rgb.png",
+            "csv": "ara2013_tray24_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray25_rgb.png",
+            "csv": "ara2013_tray25_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray26_rgb.png",
+            "csv": "ara2013_tray26_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-Canon",
+            "image": "ara2013_tray27_rgb.png",
+            "csv": "ara2013_tray27_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray01_rgb.png",
+            "csv": "ara2013_tray01_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray02_rgb.png",
+            "csv": "ara2013_tray02_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray03_rgb.png",
+            "csv": "ara2013_tray03_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray04_rgb.png",
+            "csv": "ara2013_tray04_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray05_rgb.png",
+            "csv": "ara2013_tray05_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray06_rgb.png",
+            "csv": "ara2013_tray06_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray07_rgb.png",
+            "csv": "ara2013_tray07_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray08_rgb.png",
+            "csv": "ara2013_tray08_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray09_rgb.png",
+            "csv": "ara2013_tray09_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray10_rgb.png",
+            "csv": "ara2013_tray10_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray11_rgb.png",
+            "csv": "ara2013_tray11_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray12_rgb.png",
+            "csv": "ara2013_tray12_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray13_rgb.png",
+            "csv": "ara2013_tray13_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray14_rgb.png",
+            "csv": "ara2013_tray14_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray15_rgb.png",
+            "csv": "ara2013_tray15_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray16_rgb.png",
+            "csv": "ara2013_tray16_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray17_rgb.png",
+            "csv": "ara2013_tray17_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray18_rgb.png",
+            "csv": "ara2013_tray18_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray19_rgb.png",
+            "csv": "ara2013_tray19_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray20_rgb.png",
+            "csv": "ara2013_tray20_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray21_rgb.png",
+            "csv": "ara2013_tray21_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray22_rgb.png",
+            "csv": "ara2013_tray22_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray23_rgb.png",
+            "csv": "ara2013_tray23_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray24_rgb.png",
+            "csv": "ara2013_tray24_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray25_rgb.png",
+            "csv": "ara2013_tray25_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray26_rgb.png",
+            "csv": "ara2013_tray26_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        },
+        {
+            "subset": "Tray/Ara2013-RPi",
+            "image": "ara2013_tray27_rgb.png",
+            "csv": "ara2013_tray27_bbox.csv",
+            "leaf_id": "all",
+            "error": "SUBSET FORMAT DIFFERENCE: Expected 9-column leaf annotation, found 8 columns.",
+            "coords": []
+        }
+    ],
+    "csv_errors": [],
+    "corrupted_images": []
+}

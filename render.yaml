@@ -1,0 +1,28 @@
+# ==============================================================================
+# Render Blueprint Specification — YOLO11x Plant Leaf Detector
+# ==============================================================================
+# Deploy this blueprint by connecting your repository on Render:
+# Dashboard -> New -> Blueprint -> Select this repo -> Apply
+# ==============================================================================
+
+services:
+  - type: web
+    name: plant-leaf-yolo11x-detector
+    runtime: python
+    region: oregon
+    plan: starter
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.12
+      - key: HF_MODEL_REPO
+        value: gokulrsa/plant-leaf-yolo11x-detector
+      - key: HF_MODEL_FILE
+        value: best.pt
+      - key: YOLO_AUTOINSTALL
+        value: "0"
+      - key: ULTRALYTICS_AUTOINSTALL
+        value: "0"

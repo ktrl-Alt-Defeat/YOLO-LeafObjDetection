@@ -1,0 +1,97 @@
+{
+    "metadata": {
+        "model_architecture": "YOLO11x",
+        "checkpoint_path": "C:/cts/yolo11n/checkpoints/yolo11x_leaf.pt",
+        "checkpoint_size_mb": 108.65,
+        "parameter_count_million": 56.83,
+        "pre_eval_sha256": "ac2bd7f82f9fd1e054f496a90f21ce77eb9697b27a71a4ecdf6d7c47ac71408b",
+        "post_eval_sha256": "ac2bd7f82f9fd1e054f496a90f21ce77eb9697b27a71a4ecdf6d7c47ac71408b",
+        "checkpoint_immutable": true,
+        "evaluation_split": "test",
+        "test_images_count": 52,
+        "ground_truth_boxes_count": 581,
+        "confidence_threshold": 0.25,
+        "iou_threshold": 0.6,
+        "image_size": 640,
+        "device": "NVIDIA GeForce RTX 2050",
+        "timestamp": "2026-08-16 02:13:17"
+    },
+    "official_test_metrics": {
+        "mAP_50": 0.0273,
+        "mAP_50_95": 0.0073,
+        "precision": 0.3913,
+        "recall": 0.062,
+        "f1_score": 0.107
+    },
+    "detection_statistics": {
+        "total_predicted_boxes": 114,
+        "mean_predictions_per_image": 2.19,
+        "min_predictions_per_image": 0,
+        "max_predictions_per_image": 7,
+        "mean_ground_truth_per_image": 11.17,
+        "true_positives": 40,
+        "false_positives": 74,
+        "false_negatives": 541
+    },
+    "confidence_statistics": {
+        "min_confidence": 0.2517,
+        "max_confidence": 0.8938,
+        "mean_confidence": 0.476,
+        "median_confidence": 0.4273
+    },
+    "latency_benchmark_ms": {
+        "mean_inference_latency_ms": 135.03,
+        "median_inference_latency_ms": 101.01,
+        "p95_inference_latency_ms": 358.21,
+        "fps": 7.41
+    },
+    "per_subset_metrics": {
+        "Ara2012": {
+            "images": 18,
+            "ground_truth_leaves": 293,
+            "predicted_leaves": 66,
+            "precision": 0.303,
+            "recall": 0.0683,
+            "f1_score": 0.1114,
+            "mean_confidence": 0.486
+        },
+        "Ara2013-Canon": {
+            "images": 25,
+            "ground_truth_leaves": 229,
+            "predicted_leaves": 20,
+            "precision": 0.1,
+            "recall": 0.0087,
+            "f1_score": 0.0161,
+            "mean_confidence": 0.4404
+        },
+        "Tobacco": {
+            "images": 9,
+            "ground_truth_leaves": 59,
+            "predicted_leaves": 28,
+            "precision": 0.6429,
+            "recall": 0.3051,
+            "f1_score": 0.4138,
+            "mean_confidence": 0.4776
+        }
+    },
+    "error_categorization": {
+        "missed_leaf_fn": 541,
+        "duplicate_detection_fp": 0,
+        "background_false_positive_fp": 9,
+        "low_iou_localization_error": 65
+    },
+    "visual_predictions": [
+        "baseline_pred_sample_01_ara2012_plant007_rgb.png",
+        "baseline_pred_sample_02_ara2012_plant009_rgb.png",
+        "baseline_pred_sample_03_ara2012_plant015_rgb.png",
+        "baseline_pred_sample_04_ara2012_plant020_rgb.png",
+        "baseline_pred_sample_05_ara2013_plant104_rgb.png",
+        "baseline_pred_sample_06_ara2013_plant132_rgb.png",
+        "baseline_pred_sample_07_ara2012_plant045_rgb.png",
+        "baseline_pred_sample_08_ara2012_plant053_rgb.png",
+        "baseline_pred_sample_09_ara2012_plant059_rgb.png",
+        "baseline_pred_sample_10_ara2012_plant066_rgb.png",
+        "baseline_pred_sample_11_tobacco_plant049_rgb.png",
+        "baseline_pred_sample_12_ara2012_plant088_rgb.png"
+    ]
+}

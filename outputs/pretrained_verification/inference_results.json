@@ -1,0 +1,202 @@
+[
+    {
+        "image_path": "C:\\cts\\Efficientnet\\Leafcare-model\\sample_dataset\\test\\Apple___Apple_scab\\sample_1.jpg",
+        "filename": "sample_1.jpg",
+        "dimensions": {
+            "width": 224,
+            "height": 224
+        },
+        "detection_count": 1,
+        "inference_time_ms": 2890.04,
+        "detections": [
+            {
+                "class_id": 0,
+                "class_name": "leaf",
+                "confidence": 0.9118,
+                "box_xyxy": [
+                    0.0,
+                    0.0,
+                    224.0,
+                    223.87
+                ],
+                "box_valid": true
+            }
+        ],
+        "visualization_path": "outputs\\visualizations\\pretrained_leaf_detection\\sample_1_pred.jpg"
+    },
+    {
+        "image_path": "C:\\cts\\Efficientnet\\Leafcare-model\\sample_dataset\\test\\Apple___Apple_scab\\sample_2.jpg",
+        "filename": "sample_2.jpg",
+        "dimensions": {
+            "width": 224,
+            "height": 224
+        },
+        "detection_count": 1,
+        "inference_time_ms": 90.5,
+        "detections": [
+            {
+                "class_id": 0,
+                "class_name": "leaf",
+                "confidence": 0.9084,
+                "box_xyxy": [
+                    0.0,
+                    0.0,
+                    224.0,
+                    224.0
+                ],
+                "box_valid": true
+            }
+        ],
+        "visualization_path": "outputs\\visualizations\\pretrained_leaf_detection\\sample_2_pred.jpg"
+    },
+    {
+        "image_path": "C:\\cts\\Efficientnet\\Leafcare-model\\sample_dataset\\test\\Apple___Apple_scab\\sample_3.jpg",
+        "filename": "sample_3.jpg",
+        "dimensions": {
+            "width": 224,
+            "height": 224
+        },
+        "detection_count": 1,
+        "inference_time_ms": 88.0,
+        "detections": [
+            {
+                "class_id": 0,
+                "class_name": "leaf",
+                "confidence": 0.9193,
+                "box_xyxy": [
+                    0.0,
+                    0.0,
+                    224.0,
+                    223.54
+                ],
+                "box_valid": true
+            }
+        ],
+        "visualization_path": "outputs\\visualizations\\pretrained_leaf_detection\\sample_3_pred.jpg"
+    },
+    {
+        "image_path": "C:\\cts\\Efficientnet\\Leafcare-model\\sample_dataset\\test\\Apple___Apple_scab\\sample_4.jpg",
+        "filename": "sample_4.jpg",
+        "dimensions": {
+            "width": 224,
+            "height": 224
+        },
+        "detection_count": 1,
+        "inference_time_ms": 85.46,
+        "detections": [
+            {
+                "class_id": 0,
+                "class_name": "leaf",
+                "confidence": 0.9142,
+                "box_xyxy": [
+                    0.0,
+                    0.0,
+                    224.0,
+                    223.77
+                ],
+                "box_valid": true
+            }
+        ],
+        "visualization_path": "outputs\\visualizations\\pretrained_leaf_detection\\sample_4_pred.jpg"
+    },
+    {
+        "image_path": "C:\\cts\\Efficientnet\\Leafcare-model\\sample_dataset\\test\\Apple___Black_rot\\sample_1.jpg",
+        "filename": "sample_1.jpg",
+        "dimensions": {
+            "width": 224,
+            "height": 224
+        },
+        "detection_count": 1,
+        "inference_time_ms": 85.58,
+        "detections": [
+            {
+                "class_id": 0,
+                "class_name": "leaf",
+                "confidence": 0.9109,
+                "box_xyxy": [
+                    0.0,
+                    0.0,
+                    224.0,
+                    223.17
+                ],
+                "box_valid": true
+            }
+        ],
+        "visualization_path": "outputs\\visualizations\\pretrained_leaf_detection\\sample_1_pred.jpg"
+    },
+    {
+        "image_path": "C:\\cts\\Efficientnet\\Leafcare-model\\sample_dataset\\test\\Apple___Black_rot\\sample_2.jpg",
+        "filename": "sample_2.jpg",
+        "dimensions": {
+            "width": 224,
+            "height": 224
+        },
+        "detection_count": 1,
+        "inference_time_ms": 87.73,
+        "detections": [
+            {
+                "class_id": 0,
+                "class_name": "leaf",
+                "confidence": 0.9163,
+                "box_xyxy": [
+                    0.0,
+                    0.1,
+                    224.0,
+                    224.0
+                ],
+                "box_valid": true
+            }
+        ],
+        "visualization_path": "outputs\\visualizations\\pretrained_leaf_detection\\sample_2_pred.jpg"
+    },
+    {
+        "image_path": "C:\\cts\\Efficientnet\\Leafcare-model\\sample_dataset\\test\\Apple___Black_rot\\sample_3.jpg",
+        "filename": "sample_3.jpg",
+        "dimensions": {
+            "width": 224,
+            "height": 224
+        },
+        "detection_count": 1,
+        "inference_time_ms": 88.03,
+        "detections": [
+            {
+                "class_id": 0,
+                "class_name": "leaf",
+                "confidence": 0.9135,
+                "box_xyxy": [
+                    0.0,
+                    0.0,
+                    224.0,
+                    223.75
+                ],
+                "box_valid": true
+            }
+        ],
+        "visualization_path": "outputs\\visualizations\\pretrained_leaf_detection\\sample_3_pred.jpg"
+    },
+    {
+        "image_path": "C:\\cts\\Efficientnet\\Leafcare-model\\sample_dataset\\test\\Apple___Black_rot\\sample_4.jpg",
+        "filename": "sample_4.jpg",
+        "dimensions": {
+            "width": 224,
+            "height": 224
+        },
+        "detection_count": 1,
+        "inference_time_ms": 86.19,
+        "detections": [
+            {
+                "class_id": 0,
+                "class_name": "leaf",
+                "confidence": 0.9096,
+                "box_xyxy": [
+                    0.0,
+                    0.0,
+                    224.0,
+                    223.45
+                ],
+                "box_valid": true
+            }
+        ],
+        "visualization_path": "outputs\\visualizations\\pretrained_leaf_detection\\sample_4_pred.jpg"
+    }
+]

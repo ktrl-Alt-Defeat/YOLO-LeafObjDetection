@@ -1,0 +1,286 @@
+{
+    "summary": {
+        "dataset_root": "C:/cts/yolo11n/data/yolo_leaf_dataset",
+        "total_images": 347,
+        "total_labels": 347,
+        "total_annotations": 3818,
+        "total_clamped_annotations": 165,
+        "final_dataset_status": "PASS"
+    },
+    "split_counts": {
+        "train": {
+            "images": 243,
+            "labels": 243,
+            "annotations": 2653
+        },
+        "val": {
+            "images": 52,
+            "labels": 52,
+            "annotations": 584
+        },
+        "test": {
+            "images": 52,
+            "labels": 52,
+            "annotations": 581
+        }
+    },
+    "integrity_metrics": {
+        "image_hash_mismatches": 0,
+        "manifest_mismatches": 0,
+        "orphan_images": 0,
+        "orphan_labels": 0,
+        "invalid_yolo_labels": 0,
+        "group_leakage": 0,
+        "max_reverse_geometry_error_px": 0.001736,
+        "reverse_geometry_status": "PASS",
+        "yaml_status": "PASS",
+        "source_data_status": "UNCHANGED",
+        "visual_review_status": "PASS"
+    },
+    "sample_hashes": [
+        {
+            "image": "ara2012_plant101_rgb.png",
+            "sha256": "267091ff542c693cbde9ee40eca28ee7fadfc1a790d41319610257b6f678ffab",
+            "match": true
+        },
+        {
+            "image": "ara2012_plant110_rgb.png",
+            "sha256": "173f30268b5483ce5fc0557967bc4a1572ce1552892a98c110f5d2eb6c99b5bc",
+            "match": true
+        },
+        {
+            "image": "ara2012_plant012_rgb.png",
+            "sha256": "8193506fc8faba2dcaf9e4461be56bc08607c575d135c464e0ddf6e22f30cb15",
+            "match": true
+        },
+        {
+            "image": "ara2012_plant058_rgb.png",
+            "sha256": "9ccfb3e9315e660e6f7977d8ff1644e8acd1f2ede263d49fda5669cb277acaf2",
+            "match": true
+        },
+        {
+            "image": "ara2012_plant096_rgb.png",
+            "sha256": "4a792ec86296a6de6678faafac3d047730071acdc680c48bdbb24709fab36f15",
+            "match": true
+        }
+    ],
+    "sample_clamped_cases": [
+        {
+            "image": "ara2012_plant101_rgb.png",
+            "leaf_id": 15,
+            "original_box": [
+                -1.0,
+                161.0,
+                206.0,
+                315.0
+            ],
+            "clamped_pixel_box": [
+                0.0,
+                161.0,
+                206.0,
+                315.0
+            ],
+            "yolo_normalized": [
+                0.229911,
+                0.561321,
+                0.459821,
+                0.363208
+            ]
+        },
+        {
+            "image": "ara2012_plant101_rgb.png",
+            "leaf_id": 19,
+            "original_box": [
+                73.0,
+                -4.0,
+                229.0,
+                169.0
+            ],
+            "clamped_pixel_box": [
+                73.0,
+                0.0,
+                229.0,
+                169.0
+            ],
+            "yolo_normalized": [
+                0.337054,
+                0.199292,
+                0.348214,
+                0.398585
+            ]
+        },
+        {
+            "image": "ara2012_plant110_rgb.png",
+            "leaf_id": 8,
+            "original_box": [
+                207.0,
+                139.0,
+                364.0,
+                281.0
+            ],
+            "clamped_pixel_box": [
+                207.0,
+                139.0,
+                364.0,
+                281.0
+            ],
+            "yolo_normalized": [
+                0.784341,
+                0.610465,
+                0.431319,
+                0.412791
+            ]
+        },
+        {
+            "image": "ara2012_plant058_rgb.png",
+            "leaf_id": 7,
+            "original_box": [
+                173.0,
+                47.0,
+                329.0,
+                212.0
+            ],
+            "clamped_pixel_box": [
+                173.0,
+                47.0,
+                322.0,
+                212.0
+            ],
+            "yolo_normalized": [
+                0.768634,
+                0.4375,
+                0.462733,
+                0.557432
+            ]
+        },
+        {
+            "image": "ara2012_plant058_rgb.png",
+            "leaf_id": 11,
+            "original_box": [
+                -6.0,
+                51.0,
+                128.0,
+                187.0
+            ],
+            "clamped_pixel_box": [
+                0.0,
+                51.0,
+                128.0,
+                187.0
+            ],
+            "yolo_normalized": [
+                0.198758,
+                0.402027,
+                0.397516,
+                0.459459
+            ]
+        }
+    ],
+    "visual_review_manifest": [
+        {
+            "file": "review_sample_01_train_ara2012.png",
+            "split": "train",
+            "subset": "Ara2012",
+            "description": "Dense Multi-Leaf",
+            "leaves": 19
+        },
+        {
+            "file": "review_sample_02_train_ara2012.png",
+            "split": "train",
+            "subset": "Ara2012",
+            "description": "Interior Leaves",
+            "leaves": 16
+        },
+        {
+            "file": "review_sample_03_train_ara2012.png",
+            "split": "train",
+            "subset": "Ara2012",
+            "description": "Clamped Boundary Leaf",
+            "leaves": 14
+        },
+        {
+            "file": "review_sample_04_val_ara2012.png",
+            "split": "val",
+            "subset": "Ara2012",
+            "description": "Validation Partition",
+            "leaves": 14
+        },
+        {
+            "file": "review_sample_05_test_ara2012.png",
+            "split": "test",
+            "subset": "Ara2012",
+            "description": "Test Holdout Partition",
+            "leaves": 15
+        },
+        {
+            "file": "review_sample_06_train_ara2013.png",
+            "split": "train",
+            "subset": "Ara2013-Canon",
+            "description": "Normal Rosette",
+            "leaves": 6
+        },
+        {
+            "file": "review_sample_07_train_ara2013.png",
+            "split": "train",
+            "subset": "Ara2013-Canon",
+            "description": "Dense Foliage",
+            "leaves": 6
+        },
+        {
+            "file": "review_sample_08_train_ara2013.png",
+            "split": "train",
+            "subset": "Ara2013-Canon",
+            "description": "Clamped Boundary Leaf",
+            "leaves": 9
+        },
+        {
+            "file": "review_sample_09_val_ara2013.png",
+            "split": "val",
+            "subset": "Ara2013-Canon",
+            "description": "Validation Partition",
+            "leaves": 7
+        },
+        {
+            "file": "review_sample_10_test_ara2013.png",
+            "split": "test",
+            "subset": "Ara2013-Canon",
+            "description": "Test Holdout Partition",
+            "leaves": 12
+        },
+        {
+            "file": "review_sample_11_train_tobacco.png",
+            "split": "train",
+            "subset": "Tobacco",
+            "description": "Young Tobacco Plant",
+            "leaves": 4
+        },
+        {
+            "file": "review_sample_12_train_tobacco.png",
+            "split": "train",
+            "subset": "Tobacco",
+            "description": "High-Res Canopy (2448x2048)",
+            "leaves": 2
+        },
+        {
+            "file": "review_sample_13_train_tobacco.png",
+            "split": "train",
+            "subset": "Tobacco",
+            "description": "Large Clamped Leaf",
+            "leaves": 7
+        },
+        {
+            "file": "review_sample_14_val_tobacco.png",
+            "split": "val",
+            "subset": "Tobacco",
+            "description": "Validation High-Res Leaf",
+            "leaves": 6
+        },
+        {
+            "file": "review_sample_15_test_tobacco.png",
+            "split": "test",
+            "subset": "Tobacco",
+            "description": "Test Holdout High-Res Leaf",
+            "leaves": 6
+        }
+    ]
+}

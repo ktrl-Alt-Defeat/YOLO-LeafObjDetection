@@ -1,0 +1,521 @@
+{
+    "summary": {
+        "dataset_name": "yolo_leaf_dataset",
+        "dataset_root": "C:/cts/yolo11n/data/yolo_leaf_dataset",
+        "source_data_root": "C:/cts/yolo11n/data/Plant_Phenotyping_Datasets",
+        "total_images": 347,
+        "total_labels": 347,
+        "total_annotations": 3818,
+        "total_clamped_annotations": 165,
+        "build_status": "PASS"
+    },
+    "split_distribution": {
+        "train": {
+            "images": 243,
+            "labels": 243,
+            "annotations": 2653,
+            "img_pct": 70.03,
+            "leaf_pct": 69.49
+        },
+        "val": {
+            "images": 52,
+            "labels": 52,
+            "annotations": 584,
+            "img_pct": 14.99,
+            "leaf_pct": 15.3
+        },
+        "test": {
+            "images": 52,
+            "labels": 52,
+            "annotations": 581,
+            "img_pct": 14.99,
+            "leaf_pct": 15.22
+        }
+    },
+    "clamping_statistics": {
+        "total_annotations": 3818,
+        "total_clamped": 165,
+        "clamped_percentage": 4.32,
+        "subset_breakdown": {
+            "Ara2012": {
+                "total_annotations": 1990,
+                "clamped_annotations": 118,
+                "clamped_percentage": 5.93
+            },
+            "Ara2013-Canon": {
+                "total_annotations": 1471,
+                "clamped_annotations": 41,
+                "clamped_percentage": 2.79
+            },
+            "Tobacco": {
+                "total_annotations": 357,
+                "clamped_annotations": 6,
+                "clamped_percentage": 1.68
+            }
+        },
+        "clamped_records_sample": [
+            {
+                "image": "ara2012_plant101_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 15,
+                "original_aabb": [
+                    -1.0,
+                    161.0,
+                    206.0,
+                    315.0
+                ],
+                "clamped_aabb": [
+                    0.0,
+                    161.0,
+                    206.0,
+                    315.0
+                ],
+                "image_dims": [
+                    448,
+                    424
+                ]
+            },
+            {
+                "image": "ara2012_plant101_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 19,
+                "original_aabb": [
+                    73.0,
+                    -4.0,
+                    229.0,
+                    169.0
+                ],
+                "clamped_aabb": [
+                    73.0,
+                    0.0,
+                    229.0,
+                    169.0
+                ],
+                "image_dims": [
+                    448,
+                    424
+                ]
+            },
+            {
+                "image": "ara2012_plant110_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 8,
+                "original_aabb": [
+                    207.0,
+                    139.0,
+                    364.0,
+                    281.0
+                ],
+                "clamped_aabb": [
+                    207.0,
+                    139.0,
+                    364.0,
+                    281.0
+                ],
+                "image_dims": [
+                    364,
+                    344
+                ]
+            },
+            {
+                "image": "ara2012_plant058_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 7,
+                "original_aabb": [
+                    173.0,
+                    47.0,
+                    329.0,
+                    212.0
+                ],
+                "clamped_aabb": [
+                    173.0,
+                    47.0,
+                    322.0,
+                    212.0
+                ],
+                "image_dims": [
+                    322,
+                    296
+                ]
+            },
+            {
+                "image": "ara2012_plant058_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 11,
+                "original_aabb": [
+                    -6.0,
+                    51.0,
+                    128.0,
+                    187.0
+                ],
+                "clamped_aabb": [
+                    0.0,
+                    51.0,
+                    128.0,
+                    187.0
+                ],
+                "image_dims": [
+                    322,
+                    296
+                ]
+            },
+            {
+                "image": "ara2012_plant044_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 12,
+                "original_aabb": [
+                    160.0,
+                    0.0,
+                    265.0,
+                    144.0
+                ],
+                "clamped_aabb": [
+                    160.0,
+                    0.0,
+                    263.0,
+                    144.0
+                ],
+                "image_dims": [
+                    263,
+                    266
+                ]
+            },
+            {
+                "image": "ara2012_plant044_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 14,
+                "original_aabb": [
+                    106.0,
+                    160.0,
+                    199.0,
+                    266.0
+                ],
+                "clamped_aabb": [
+                    106.0,
+                    160.0,
+                    199.0,
+                    266.0
+                ],
+                "image_dims": [
+                    263,
+                    266
+                ]
+            },
+            {
+                "image": "ara2012_plant039_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 17,
+                "original_aabb": [
+                    234.0,
+                    118.0,
+                    417.0,
+                    284.0
+                ],
+                "clamped_aabb": [
+                    234.0,
+                    118.0,
+                    415.0,
+                    284.0
+                ],
+                "image_dims": [
+                    415,
+                    410
+                ]
+            },
+            {
+                "image": "ara2012_plant054_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 4,
+                "original_aabb": [
+                    64.0,
+                    -2.0,
+                    198.0,
+                    171.0
+                ],
+                "clamped_aabb": [
+                    64.0,
+                    0.0,
+                    198.0,
+                    171.0
+                ],
+                "image_dims": [
+                    406,
+                    390
+                ]
+            },
+            {
+                "image": "ara2012_plant054_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 15,
+                "original_aabb": [
+                    -2.0,
+                    139.0,
+                    195.0,
+                    306.0
+                ],
+                "clamped_aabb": [
+                    0.0,
+                    139.0,
+                    195.0,
+                    306.0
+                ],
+                "image_dims": [
+                    406,
+                    390
+                ]
+            },
+            {
+                "image": "ara2012_plant061_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 1,
+                "original_aabb": [
+                    140.0,
+                    -1.0,
+                    281.0,
+                    158.0
+                ],
+                "clamped_aabb": [
+                    140.0,
+                    0.0,
+                    281.0,
+                    158.0
+                ],
+                "image_dims": [
+                    330,
+                    353
+                ]
+            },
+            {
+                "image": "ara2012_plant060_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 2,
+                "original_aabb": [
+                    207.0,
+                    191.0,
+                    342.0,
+                    365.0
+                ],
+                "clamped_aabb": [
+                    207.0,
+                    191.0,
+                    342.0,
+                    363.0
+                ],
+                "image_dims": [
+                    343,
+                    363
+                ]
+            },
+            {
+                "image": "ara2012_plant060_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 10,
+                "original_aabb": [
+                    91.0,
+                    -1.0,
+                    239.0,
+                    159.0
+                ],
+                "clamped_aabb": [
+                    91.0,
+                    0.0,
+                    239.0,
+                    159.0
+                ],
+                "image_dims": [
+                    343,
+                    363
+                ]
+            },
+            {
+                "image": "ara2012_plant112_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 3,
+                "original_aabb": [
+                    -6.0,
+                    212.0,
+                    193.0,
+                    383.0
+                ],
+                "clamped_aabb": [
+                    0.0,
+                    212.0,
+                    193.0,
+                    383.0
+                ],
+                "image_dims": [
+                    444,
+                    426
+                ]
+            },
+            {
+                "image": "ara2012_plant051_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 2,
+                "original_aabb": [
+                    282.0,
+                    134.0,
+                    409.0,
+                    246.0
+                ],
+                "clamped_aabb": [
+                    282.0,
+                    134.0,
+                    408.0,
+                    246.0
+                ],
+                "image_dims": [
+                    408,
+                    368
+                ]
+            },
+            {
+                "image": "ara2012_plant051_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 17,
+                "original_aabb": [
+                    70.0,
+                    223.0,
+                    195.0,
+                    372.0
+                ],
+                "clamped_aabb": [
+                    70.0,
+                    223.0,
+                    195.0,
+                    368.0
+                ],
+                "image_dims": [
+                    408,
+                    368
+                ]
+            },
+            {
+                "image": "ara2012_plant083_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 2,
+                "original_aabb": [
+                    161.0,
+                    -1.0,
+                    277.0,
+                    118.0
+                ],
+                "clamped_aabb": [
+                    161.0,
+                    0.0,
+                    277.0,
+                    118.0
+                ],
+                "image_dims": [
+                    396,
+                    392
+                ]
+            },
+            {
+                "image": "ara2012_plant076_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 9,
+                "original_aabb": [
+                    188.0,
+                    41.0,
+                    335.0,
+                    202.0
+                ],
+                "clamped_aabb": [
+                    188.0,
+                    41.0,
+                    329.0,
+                    202.0
+                ],
+                "image_dims": [
+                    329,
+                    301
+                ]
+            },
+            {
+                "image": "ara2012_plant076_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 10,
+                "original_aabb": [
+                    -7.0,
+                    51.0,
+                    124.0,
+                    180.0
+                ],
+                "clamped_aabb": [
+                    0.0,
+                    51.0,
+                    124.0,
+                    180.0
+                ],
+                "image_dims": [
+                    329,
+                    301
+                ]
+            },
+            {
+                "image": "ara2012_plant030_rgb.png",
+                "subset": "Ara2012",
+                "split": "train",
+                "leaf_id": 6,
+                "original_aabb": [
+                    154.0,
+                    1.0,
+                    265.0,
+                    150.0
+                ],
+                "clamped_aabb": [
+                    154.0,
+                    1.0,
+                    260.0,
+                    150.0
+                ],
+                "image_dims": [
+                    260,
+                    271
+                ]
+            }
+        ]
+    },
+    "validation_checks": {
+        "image_counts_pass": true,
+        "label_counts_pass": true,
+        "annotation_row_counts_pass": true,
+        "pairing_pass": true,
+        "yaml_valid": true,
+        "source_data_integrity_pass": true
+    },
+    "visual_audit_samples": [
+        "train_ara2012_sample_01.png",
+        "train_ara2012_sample_02.png",
+        "val_ara2012_sample_03.png",
+        "test_ara2012_sample_04.png",
+        "train_ara2013-canon_sample_05.png",
+        "train_ara2013-canon_sample_06.png",
+        "val_ara2013-canon_sample_07.png",
+        "test_ara2013-canon_sample_08.png",
+        "train_tobacco_sample_09.png",
+        "train_tobacco_sample_10.png",
+        "val_tobacco_sample_11.png",
+        "test_tobacco_sample_12.png"
+    ]
+}

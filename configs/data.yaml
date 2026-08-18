@@ -1,0 +1,17 @@
+# ==============================================================================
+# YOLO Dataset Configuration: configs/data.yaml
+# ==============================================================================
+# Single-class leaf detection configuration on the frozen plant phenotyping dataset.
+# ==============================================================================
+
+path: C:/cts/yolo11n/data/yolo_leaf_dataset
+
+# Split image directories (relative to 'path')
+train: images/train
+val: images/val
+test: images/test
+
+# Class Definitions
+nc: 1
+names:
+  0: leaf

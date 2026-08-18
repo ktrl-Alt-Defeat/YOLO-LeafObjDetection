@@ -1,0 +1,33 @@
+{
+    "full_dataset_audit": {
+        "total_leaf_annotations": 5776,
+        "reported_invalid_annotations": 144,
+        "reported_invalid_record_entries": 214,
+        "leaf_level_invalid_entries": 144,
+        "tray_format_entries": 70,
+        "boundary_rule": "Inclusive: 0 <= coord <= Dimension (allows coord == W or coord == H)"
+    },
+    "forensic_audit": {
+        "total_leaf_annotations": 5776,
+        "reported_invalid_annotations": 165,
+        "reported_invalid_record_entries": 165,
+        "boundary_rule": "Exclusive / 0-indexed: 0 <= coord < Dimension (flags coord == W or coord == H as 1px boundary touch)"
+    },
+    "reconciliation_breakdown": {
+        "common_leaf_records": 144,
+        "only_in_full_audit": 0,
+        "only_in_forensic_audit_boundary_exact": 21,
+        "tray_format_differences_in_full_audit": 70
+    },
+    "authoritative_final_counts": {
+        "total_leaf_annotations_in_dataset": 5776,
+        "core_candidate_plant_leaves (Ara2012+Ara2013-Canon+Tobacco)": 3818,
+        "strictly_interior_leaves (0 <= x < W, 0 <= y < H)": 5611,
+        "boundary_touching_leaves (x = W or y = H)": 21,
+        "boundary_overflow_leaves (x < 0 or x > W or y < 0 or y > H)": 144,
+        "total_leaves_requiring_clamping_to_canvas [0, W]": 165,
+        "corrupt_or_non_numeric_annotations": 0,
+        "degenerate_bounding_boxes": 0
+    },
+    "authoritative_methodology_established": true
+}

@@ -1,0 +1,23 @@
+{
+    "checkpoint": "C:\\cts\\yolo11n\\checkpoints\\yolo11x_leaf.pt",
+    "file_size_mb": 108.65,
+    "file_size_bytes": 113925667,
+    "sha256_before": "ac2bd7f82f9fd1e054f496a90f21ce77eb9697b27a71a4ecdf6d7c47ac71408b",
+    "sha256_after": "ac2bd7f82f9fd1e054f496a90f21ce77eb9697b27a71a4ecdf6d7c47ac71408b",
+    "checkpoint_integrity": true,
+    "task": "detect",
+    "architecture": "DetectionModel",
+    "parameter_count": 56828179,
+    "parameter_millions": 56.83,
+    "num_classes": 1,
+    "class_names": {
+        "0": "leaf"
+    },
+    "device": "cuda:0",
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "cuda_available": true,
+    "cuda_version": "12.6",
+    "ultralytics_version": "8.4.120",
+    "torch_version": "2.13.0+cu126",
+    "verification_status": "PASSED"
+}

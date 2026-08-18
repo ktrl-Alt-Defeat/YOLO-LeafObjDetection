@@ -1,0 +1,538 @@
+"""
+==============================================================================
+YOLO11x Plant Leaf Detector — Cloud & Web Service Backend (Render / FastAPI)
+==============================================================================
+
+Model Source:
+    Hugging Face: https://huggingface.co/gokulrsa/plant-leaf-yolo11x-detector
+    Checkpoint:   best.pt (56.87M parameters fine-tuned on plant leaves)
+
+Features:
+    - Automatic weights download & caching from Hugging Face Hub.
+    - High-throughput frame inference endpoint (/api/predict).
+    - Full-resolution photo capture & leaf crop ROI extraction (/api/capture).
+    - Real-time mobile scanner web app served at root (/).
+    - Dynamic port resolution ($PORT) for seamless Render cloud deployment.
+==============================================================================
+"""
+
+import os
+import sys
+import io
+import time
+import json
+import base64
+import urllib.request
+from pathlib import Path
+from typing import Optional, List, Dict, Any
+
+# Prevent Ultralytics auto-install / analytics checks in cloud runtime
+os.environ["YOLO_AUTOINSTALL"] = "0"
+os.environ["ULTRALYTICS_AUTOINSTALL"] = "0"
+
+import torch
+import numpy as np
+from PIL import Image, ImageDraw
+from ultralytics import YOLO
+
+import uvicorn
+from fastapi import FastAPI, File, UploadFile, Form, Query
+from fastapi.responses import HTMLResponse, JSONResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
+from contextlib import asynccontextmanager
+
+# Define Base Paths relative to this script
+BASE_DIR = Path(__file__).resolve().parent
+STATIC_DIR = BASE_DIR / "web" / "mobile_scanner"
+WEIGHTS_DIR = BASE_DIR / "weights"
+CAPTURES_DIR = BASE_DIR / "outputs" / "captures"
+RAW_DIR = CAPTURES_DIR / "raw"
+ANNOTATED_DIR = CAPTURES_DIR / "annotated"
+CROPS_DIR = CAPTURES_DIR / "crops"
+METADATA_DIR = CAPTURES_DIR / "metadata"
+
+for d in [WEIGHTS_DIR, RAW_DIR, ANNOTATED_DIR, CROPS_DIR, METADATA_DIR]:
+    d.mkdir(parents=True, exist_ok=True)
+
+# Configuration from Environment Variables
+HF_MODEL_REPO = os.environ.get("HF_MODEL_REPO", "gokulrsa/plant-leaf-yolo11x-detector")
+HF_MODEL_FILE = os.environ.get("HF_MODEL_FILE", "best.pt")
+CUSTOM_MODEL_PATH = os.environ.get("MODEL_PATH", "")
+START_TIME = time.time()
+
+
+def download_hf_model(repo_id: str, filename: str, destination_path: Path) -> Path:
+    """
+    Downloads model weights from Hugging Face Hub with progress logging.
+    Tries `huggingface_hub` first, with fallback to direct HTTP download.
+    """
+    if destination_path.exists() and destination_path.stat().st_size > 1000000:
+        print(f"[Model Loader] Found existing model weights at: {destination_path} ({destination_path.stat().st_size / 1e6:.1f} MB)", flush=True)
+        return destination_path
+
+    print(f"[Model Loader] Downloading '{filename}' from Hugging Face repo '{repo_id}'...", flush=True)
+    destination_path.parent.mkdir(parents=True, exist_ok=True)
+
+    # Strategy 1: huggingface_hub
+    try:
+        from huggingface_hub import hf_hub_download
+        downloaded = hf_hub_download(
+            repo_id=repo_id,
+            filename=filename,
+            local_dir=str(destination_path.parent),
+            local_dir_use_symlinks=False
+        )
+        print(f"[Model Loader] Successfully downloaded via huggingface_hub: {downloaded}", flush=True)
+        return Path(downloaded)
+    except Exception as err:
+        print(f"[Model Loader] huggingface_hub download attempt note: {err}. Trying direct HTTP stream...", flush=True)
+
+    # Strategy 2: Direct HTTP Stream Download with Progress
+    url = f"https://huggingface.co/{repo_id}/resolve/main/{filename}"
+    temp_path = destination_path.with_suffix(".tmp")
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "YOLO11x-Render-Leaf-Detector/1.0"}
+        )
+        with urllib.request.urlopen(req) as response, open(temp_path, "wb") as out_file:
+            total_size = int(response.headers.get("Content-Length", 0))
+            downloaded_bytes = 0
+            chunk_size = 1024 * 1024  # 1MB chunks
+
+            print(f"[Model Loader] Downloading from {url} (Total: {total_size / 1e6:.1f} MB)...", flush=True)
+            last_print = time.time()
+
+            while True:
+                chunk = response.read(chunk_size)
+                if not chunk:
+                    break
+                out_file.write(chunk)
+                downloaded_bytes += len(chunk)
+
+                if time.time() - last_print > 1.5 or downloaded_bytes == total_size:
+                    pct = (downloaded_bytes / total_size * 100) if total_size else 0
+                    print(f" • Download Progress: {downloaded_bytes / 1e6:.1f} MB / {total_size / 1e6:.1f} MB ({pct:.1f}%)", flush=True)
+                    last_print = time.time()
+
+        if temp_path.exists():
+            temp_path.replace(destination_path)
+            print(f"[Model Loader] Download complete! Saved to {destination_path}", flush=True)
+            return destination_path
+    except Exception as e:
+        if temp_path.exists():
+            temp_path.unlink()
+        raise RuntimeError(f"Failed to download model weights from Hugging Face: {e}")
+
+    return destination_path
+
+
+class ModelManager:
+    """Manages YOLO11x model loading, GPU/CPU inference, and leaf crop extraction."""
+    def __init__(self):
+        self.model: Optional[YOLO] = None
+        self.model_path: Optional[Path] = None
+        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.device_name = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU"
+        self.param_count = 0
+
+    def load_model(self):
+        # 1. Check custom path if provided
+        candidate_paths = []
+        if CUSTOM_MODEL_PATH:
+            candidate_paths.append(Path(CUSTOM_MODEL_PATH))
+
+        candidate_paths.extend([
+            WEIGHTS_DIR / HF_MODEL_FILE,
+            BASE_DIR / "checkpoints" / "best.pt",
+            BASE_DIR / "checkpoints" / "yolo11x_leaf.pt",
+            BASE_DIR / "outputs" / "runs" / "yolo11x_leaf_finetune" / "weights" / "best.pt",
+        ])
+
+        found_path = None
+        for p in candidate_paths:
+            if p.exists() and p.stat().st_size > 1000000:
+                found_path = p
+                break
+
+        if not found_path:
+            # Download from Hugging Face
+            target_path = WEIGHTS_DIR / HF_MODEL_FILE
+            found_path = download_hf_model(HF_MODEL_REPO, HF_MODEL_FILE, target_path)
+
+        self.model_path = found_path
+        print(f"[Model Loader] Initializing YOLO11x model from: {self.model_path}...", flush=True)
+        self.model = YOLO(str(self.model_path))
+        self.param_count = sum(p.numel() for p in self.model.model.parameters())
+
+        # Optimize for CPU inference if running on Render CPU tier
+        if self.device == "cpu":
+            try:
+                torch.set_num_threads(min(4, os.cpu_count() or 2))
+            except Exception:
+                pass
+
+        # Warmup
+        print("[Model Loader] Running warmup inference...", flush=True)
+        dummy_tensor = torch.zeros((1, 3, 640, 640), device=self.device)
+        with torch.inference_mode():
+            for _ in range(2):
+                _ = self.model.predict(dummy_tensor, verbose=False)
+
+        print(f"[Model Loader] Model ready! ({self.param_count / 1e6:.2f}M params) Device: {self.device} ({self.device_name})\n", flush=True)
+
+    def predict_image(self, img_pil: Image.Image, conf: float = 0.35, imgsz: int = 640) -> Dict[str, Any]:
+        """Runs fast inference on a PIL image frame."""
+        if self.model is None:
+            print("[Model Loader] Lazy loading model on first request...", flush=True)
+            self.load_model()
+
+        W, H = img_pil.size
+        t0 = time.perf_counter()
+
+        with torch.inference_mode():
+            results = self.model.predict(
+                source=img_pil,
+                imgsz=imgsz,
+                conf=conf,
+                device=0 if self.device == "cuda" else "cpu",
+                verbose=False
+            )[0]
+
+        latency_ms = (time.perf_counter() - t0) * 1000.0
+        predictions = []
+
+        if results.boxes is not None and len(results.boxes) > 0:
+            boxes_data = results.boxes.data.cpu().numpy()
+            for b in boxes_data:
+                bx1, by1, bx2, by2, score, cls_id = [float(v) for v in b[:6]]
+                predictions.append({
+                    "class": "leaf",
+                    "class_id": int(cls_id),
+                    "confidence": round(score, 4),
+                    "box_pixel": [round(bx1, 1), round(by1, 1), round(bx2, 1), round(by2, 1)],
+                    "box_norm": [
+                        round(bx1 / W, 5),
+                        round(by1 / H, 5),
+                        round(bx2 / W, 5),
+                        round(by2 / H, 5)
+                    ]
+                })
+
+        return {
+            "success": True,
+            "latency_ms": round(latency_ms, 1),
+            "fps": round(1000.0 / max(1.0, latency_ms), 1),
+            "leaf_count": len(predictions),
+            "predictions": predictions,
+            "image_dims": [W, H]
+        }
+
+    def process_and_save_capture(
+        self,
+        img_pil: Image.Image,
+        conf: float = 0.35,
+        imgsz: int = 640,
+        is_auto: bool = False,
+        crop_padding: float = 0.08
+    ) -> Dict[str, Any]:
+        """
+        Executes full-resolution capture workflow:
+        - Saves raw full-res photo
+        - Runs YOLO11x leaf localization
+        - Crops isolated leaf ROI patches (Stage 1 output for disease diagnosis)
+        - Saves annotated image with bounding boxes
+        - Saves JSON audit log
+        - Returns base64 thumbnail of primary crop for instant mobile UI inspection
+        """
+        timestamp_str = time.strftime("%Y%m%d_%H%M%S") + f"_{int(time.time() * 1000) % 1000:03d}"
+        capture_id = f"capture_{timestamp_str}"
+        mode_label = "AUTO" if is_auto else "MANUAL"
+
+        W, H = img_pil.size
+        t0 = time.perf_counter()
+
+        if self.model is None:
+            print("[Model Loader] Lazy loading model on first capture...", flush=True)
+            self.load_model()
+
+        # 1. Save Raw Full-Res Image
+        raw_filename = f"{capture_id}_raw.jpg"
+        raw_path = RAW_DIR / raw_filename
+        img_pil.save(raw_path, format="JPEG", quality=95)
+
+        # 2. Run Inference
+        with torch.inference_mode():
+            results = self.model.predict(
+                source=img_pil,
+                imgsz=imgsz,
+                conf=conf,
+                device=0 if self.device == "cuda" else "cpu",
+                verbose=False
+            )[0]
+
+        latency_ms = (time.perf_counter() - t0) * 1000.0
+
+        predictions = []
+        crop_files = []
+        primary_crop_b64 = ""
+        crops_data = []
+
+        annotated_img = img_pil.copy()
+        draw = ImageDraw.Draw(annotated_img)
+
+        if results.boxes is not None and len(results.boxes) > 0:
+            boxes_data = results.boxes.data.cpu().numpy()
+            boxes_data = sorted(boxes_data, key=lambda x: float(x[4]), reverse=True)
+
+            for i, b in enumerate(boxes_data):
+                bx1, by1, bx2, by2, score, cls_id = [float(v) for v in b[:6]]
+
+                pred_item = {
+                    "index": i + 1,
+                    "class": "leaf",
+                    "class_id": int(cls_id),
+                    "confidence": round(score, 4),
+                    "box_pixel": [round(bx1, 1), round(by1, 1), round(bx2, 1), round(by2, 1)],
+                    "box_norm": [
+                        round(bx1 / W, 5),
+                        round(by1 / H, 5),
+                        round(bx2 / W, 5),
+                        round(by2 / H, 5)
+                    ]
+                }
+                predictions.append(pred_item)
+
+                # 3. Extract High-Res Cropped Leaf ROI
+                bw = bx2 - bx1
+                bh = by2 - by1
+                pad_x = bw * crop_padding
+                pad_y = bh * crop_padding
+
+                crop_x1 = max(0, int(bx1 - pad_x))
+                crop_y1 = max(0, int(by1 - pad_y))
+                crop_x2 = min(W, int(bx2 + pad_x))
+                crop_y2 = min(H, int(by2 + pad_y))
+
+                crop_pil = img_pil.crop((crop_x1, crop_y1, crop_x2, crop_y2))
+                crop_filename = f"{capture_id}_leaf_{i+1:02d}.jpg"
+                crop_path = CROPS_DIR / crop_filename
+                crop_pil.save(crop_path, format="JPEG", quality=95)
+                crop_files.append(f"/captures/crops/{crop_filename}")
+
+                if i == 0:
+                    buffered = io.BytesIO()
+                    crop_pil.save(buffered, format="JPEG", quality=85)
+                    primary_crop_b64 = "data:image/jpeg;base64," + base64.b64encode(buffered.getvalue()).decode("utf-8")
+
+                crops_data.append({
+                    "crop_index": i + 1,
+                    "confidence": round(score, 4),
+                    "crop_file": crop_filename,
+                    "crop_url": f"/captures/crops/{crop_filename}",
+                    "crop_dimensions": [crop_pil.width, crop_pil.height]
+                })
+
+                # 4. Draw bounding box
+                color = "#00ff88" if score >= 0.55 else "#00e5ff"
+                draw.rectangle([bx1, by1, bx2, by2], outline=color, width=max(3, int(W / 300)))
+                tag_text = f"Leaf {int(score * 100)}%"
+                tag_y = max(0, by1 - 22)
+                draw.rectangle([bx1, tag_y, bx1 + 95, tag_y + 20], fill="black")
+                draw.text((bx1 + 4, tag_y + 2), tag_text, fill=color)
+
+        # 5. Save Annotated Image
+        annotated_filename = f"{capture_id}_annotated.jpg"
+        annotated_path = ANNOTATED_DIR / annotated_filename
+        annotated_img.save(annotated_path, format="JPEG", quality=92)
+
+        # 6. Save Metadata JSON
+        metadata = {
+            "capture_id": capture_id,
+            "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "mode": mode_label,
+            "leaf_count": len(predictions),
+            "latency_ms": round(latency_ms, 1),
+            "image_dimensions": {"width": W, "height": H},
+            "saved_files": {
+                "raw": f"/captures/raw/{raw_filename}",
+                "annotated": f"/captures/annotated/{annotated_filename}",
+                "crops": crop_files
+            },
+            "predictions": predictions,
+            "crops_summary": crops_data
+        }
+        meta_path = METADATA_DIR / f"{capture_id}.json"
+        meta_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+
+        print(f"[{mode_label} CAPTURE] ID: {capture_id} | Detected: {len(predictions)} leaves | Latency: {latency_ms:.1f}ms", flush=True)
+
+        return {
+            "success": True,
+            "capture_id": capture_id,
+            "mode": mode_label,
+            "leaf_count": len(predictions),
+            "latency_ms": round(latency_ms, 1),
+            "image_dims": [W, H],
+            "predictions": predictions,
+            "saved_files": metadata["saved_files"],
+            "primary_crop_base64": primary_crop_b64,
+            "message": f"Successfully captured {len(predictions)} leaves & cropped ROIs."
+        }
+
+
+# Global model manager instance
+model_mgr = ModelManager()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Initializes model on server startup."""
+    print("==================================================================", flush=True)
+    print("🌿 Starting YOLO11x Plant Leaf Scanner Web Service...", flush=True)
+    print("==================================================================", flush=True)
+    model_mgr.load_model()
+    yield
+    print("Shutting down YOLO11x Web Service...", flush=True)
+
+
+# Initialize FastAPI App
+app = FastAPI(
+    title="YOLO11x Plant Leaf Detector — Cloud Web Service",
+    description="Fine-tuned YOLO11x model for real-time mobile plant leaf detection & crop extraction.",
+    version="2.0.0",
+    lifespan=lifespan
+)
+
+# Enable CORS for cross-origin mobile and browser access
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Mount static web assets
+if STATIC_DIR.exists():
+    app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+# Mount captures directory
+if CAPTURES_DIR.exists():
+    app.mount("/captures", StaticFiles(directory=str(CAPTURES_DIR)), name="captures")
+
+
+@app.get("/", response_class=HTMLResponse)
+async def serve_scanner_home():
+    """Serves the rich interactive mobile leaf scanner web application."""
+    index_file = STATIC_DIR / "index.html"
+    if index_file.exists():
+        return FileResponse(index_file)
+    return HTMLResponse("<h2>Leaf scanner interface not found at web/mobile_scanner/index.html</h2>", status_code=404)
+
+
+@app.get("/api/health")
+async def health_check():
+    """Returns server health status, Hugging Face model metadata, and runtime metrics."""
+    if model_mgr.model is None:
+        model_mgr.load_model()
+    uptime_sec = round(time.time() - START_TIME, 1)
+    return {
+        "status": "healthy",
+        "service": "YOLO11x Plant Leaf Detector",
+        "huggingface_repo": HF_MODEL_REPO,
+        "model_file": HF_MODEL_FILE,
+        "parameters_million": round(model_mgr.param_count / 1e6, 2),
+        "device": model_mgr.device_name,
+        "cuda_available": torch.cuda.is_available(),
+        "uptime_seconds": uptime_sec,
+        "total_captures_saved": len(list(RAW_DIR.glob("*.jpg")))
+    }
+
+
+@app.get("/api/model/info")
+async def model_info():
+    """Returns detailed information about the model architecture and training."""
+    if model_mgr.model is None:
+        model_mgr.load_model()
+    return {
+        "architecture": "YOLO11x Object Detection",
+        "target_class": "leaf (index 0)",
+        "source": f"https://huggingface.co/{HF_MODEL_REPO}",
+        "parameters": model_mgr.param_count,
+        "weights_path": str(model_mgr.model_path),
+        "pipeline_stage": "Stage 1 (Leaf Localization & High-Res Crop Extraction)",
+        "downstream_task": "Stage 2 Plant Pathology / Disease Classification"
+    }
+
+
+@app.post("/api/predict")
+async def predict_frame(
+    file: UploadFile = File(...),
+    conf: float = Form(0.35),
+    imgsz: int = Form(640)
+):
+    """Real-time streaming frame inference endpoint for live camera feed."""
+    try:
+        image_bytes = await file.read()
+        image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+        result = model_mgr.predict_image(image, conf=conf, imgsz=imgsz)
+        return JSONResponse(result)
+    except Exception as e:
+        return JSONResponse({"success": False, "error": str(e)}, status_code=500)
+
+
+@app.post("/api/capture")
+async def capture_photo(
+    file: UploadFile = File(...),
+    conf: float = Form(0.35),
+    imgsz: int = Form(640),
+    auto_capture: bool = Form(False)
+):
+    """
+    High-resolution Photo Capture endpoint (Auto & Manual):
+    Receives photo from phone -> Saves raw image -> Runs YOLO11x ->
+    Crops leaf ROIs -> Saves annotated + crops + metadata -> Returns result with preview.
+    """
+    try:
+        image_bytes = await file.read()
+        image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+        result = model_mgr.process_and_save_capture(
+            img_pil=image,
+            conf=conf,
+            imgsz=imgsz,
+            is_auto=auto_capture
+        )
+        return JSONResponse(result)
+    except Exception as e:
+        print(f"[Capture Error] {e}", flush=True)
+        return JSONResponse({"success": False, "error": str(e)}, status_code=500)
+
+
+@app.get("/api/captures/recent")
+async def get_recent_captures(limit: int = Query(10, ge=1, le=50)):
+    """Returns list of recent captures saved on the server."""
+    try:
+        meta_files = sorted(METADATA_DIR.glob("*.json"), key=os.path.getmtime, reverse=True)[:limit]
+        captures = []
+        for mf in meta_files:
+            try:
+                captures.append(json.loads(mf.read_text(encoding="utf-8")))
+            except Exception:
+                continue
+        return JSONResponse({"success": True, "count": len(captures), "captures": captures})
+    except Exception as e:
+        return JSONResponse({"success": False, "error": str(e)}, status_code=500)
+
+
+def main():
+    """Runs the server locally or in production."""
+    port = int(os.environ.get("PORT", 8000))
+    host = os.environ.get("HOST", "0.0.0.0")
+    print(f"Binding YOLO11x server to http://{host}:{port}", flush=True)
+    uvicorn.run("app:app", host=host, port=port, log_level="info", reload=False)
+
+
+if __name__ == "__main__":
+    main()

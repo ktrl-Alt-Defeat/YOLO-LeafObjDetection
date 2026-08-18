@@ -1,0 +1,15 @@
+{
+    "device": "cuda:0",
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "imgsz": 640,
+    "batch_size": 1,
+    "warmup_runs": 5,
+    "measured_runs": 20,
+    "mean_latency_ms": 85.79,
+    "p50_latency_ms": 85.69,
+    "p95_latency_ms": 87.8,
+    "min_latency_ms": 84.01,
+    "max_latency_ms": 88.45,
+    "fps": 11.7,
+    "peak_vram_mb": 390.64
+}

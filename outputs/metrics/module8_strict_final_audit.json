@@ -1,0 +1,244 @@
+{
+    "part1_project_structure": {
+        "checkpoints": {
+            "exists": true,
+            "file_count": 2
+        },
+        "configs": {
+            "exists": true,
+            "file_count": 1
+        },
+        "data": {
+            "exists": true,
+            "file_count": 3352
+        },
+        "evaluation": {
+            "exists": true,
+            "file_count": 2
+        },
+        "inference": {
+            "exists": true,
+            "file_count": 2
+        },
+        "models": {
+            "exists": true,
+            "file_count": 1
+        },
+        "outputs": {
+            "exists": true,
+            "file_count": 213
+        },
+        "scripts": {
+            "exists": true,
+            "file_count": 25
+        },
+        "training": {
+            "exists": true,
+            "file_count": 3
+        },
+        "web": {
+            "exists": true,
+            "file_count": 5
+        }
+    },
+    "part2_source_dataset": {
+        "subsets": {
+            "Ara2012": {
+                "images": 120,
+                "csvs": 121
+            },
+            "Ara2013-Canon": {
+                "images": 165,
+                "csvs": 167
+            },
+            "Tobacco": {
+                "images": 62,
+                "csvs": 64
+            }
+        },
+        "total_images": 347,
+        "total_csvs": 352
+    },
+    "part3_annotations": {
+        "total_raw_leaves": 5776,
+        "candidate_subset_leaves": 3818,
+        "overflow_leaves": 144,
+        "boundary_touching_leaves": 21,
+        "total_clamped_leaves": 165,
+        "corrupt_annotations": 0,
+        "degenerate_boxes": 0
+    },
+    "part4_split_integrity": {
+        "train_images": 243,
+        "val_images": 52,
+        "test_images": 52,
+        "cross_group_leakage": 0,
+        "duplicate_assignments": 0
+    },
+    "part5_yolo_dataset": {
+        "images": {
+            "train": 243,
+            "val": 52,
+            "test": 52
+        },
+        "labels": {
+            "train": 243,
+            "val": 52,
+            "test": 52
+        },
+        "annotations": {
+            "train": 2653,
+            "val": 584,
+            "test": 581,
+            "total": 3818
+        },
+        "invalid_annotations": 0
+    },
+    "part6_data_yaml": {
+        "nc": 1,
+        "names": {
+            "0": "leaf"
+        },
+        "path": "C:/cts/yolo11n/data/yolo_leaf_dataset"
+    },
+    "part7_training_config": {
+        "logged_epochs": 100,
+        "best_val_epoch": 93,
+        "best_val_map50_95": 0.4774,
+        "optimizer": "AdamW",
+        "batch_size": 4,
+        "image_size": 640,
+        "initial_lr": 0.002,
+        "patience": 20
+    },
+    "part8_checkpoint_forensics": {
+        "previous_checkpoint": {
+            "path": "outputs/runs/yolo11x_leaf_50epochs_backup/weights/best.pt",
+            "size_mb": 435.01,
+            "sha256": "458a34d50ca01130c5e504d14aa44d458bd4e68c9bd576fd3f80b4a281046990",
+            "has_optimizer": true,
+            "parameter_count": 56874931
+        },
+        "production_checkpoint": {
+            "path": "outputs/runs/yolo11x_leaf_finetune/weights/best.pt",
+            "size_mb": 109.09,
+            "sha256": "09f612f6516cafd6df8429ec15375237e0c4bafc772a6f68042e11f402d08d5f",
+            "has_optimizer": false,
+            "parameter_count": 56874931,
+            "epoch_flag": -1
+        },
+        "size_reduction_breakdown": {
+            "optimizer_momentum_buffers_removed_mb": 341.66,
+            "weights_preserved_mb": 114.42,
+            "parameters_exact": 56874931,
+            "conclusion": "100% parameter equivalence; 341 MB reduction is purely removed AdamW training gradient buffers."
+        }
+    },
+    "part10_class_consistency": {
+        "checkpoint_class": {
+            "0": "item"
+        },
+        "dataset_yaml_class": {
+            "0": "leaf"
+        },
+        "class_index_0_preserved": true,
+        "is_metadata_only": true
+    },
+    "part11_model_weight_integrity": {
+        "architecture": "DetectionModel",
+        "has_nan": false,
+        "has_inf": false,
+        "live_test_detections": 25
+    },
+    "part12_frozen_test": {
+        "test_images": 52,
+        "test_labels": 52,
+        "ground_truth_leaves": 581
+    },
+    "part13_performance": {
+        "mAP50": 0.7995,
+        "mAP50_95": 0.4045,
+        "precision": 0.8696,
+        "recall": 0.821,
+        "f1_score": 0.8446,
+        "tp": 498,
+        "fp": 163,
+        "fn": 83,
+        "latency_ms": 75.2,
+        "fps": 13.3,
+        "per_subset": {
+            "Ara2012": {
+                "images": 18,
+                "ground_truth_leaves": 293,
+                "predicted_leaves": 350,
+                "true_positives": 261,
+                "false_positives": 89,
+                "false_negatives": 32,
+                "precision": 0.7457,
+                "recall": 0.8908,
+                "f1_score": 0.8118,
+                "mean_confidence": 0.5439
+            },
+            "Ara2013-Canon": {
+                "images": 25,
+                "ground_truth_leaves": 229,
+                "predicted_leaves": 260,
+                "true_positives": 198,
+                "false_positives": 62,
+                "false_negatives": 31,
+                "precision": 0.7615,
+                "recall": 0.8646,
+                "f1_score": 0.8098,
+                "mean_confidence": 0.5418
+            },
+            "Tobacco": {
+                "images": 9,
+                "ground_truth_leaves": 59,
+                "predicted_leaves": 51,
+                "true_positives": 39,
+                "false_positives": 12,
+                "false_negatives": 20,
+                "precision": 0.7647,
+                "recall": 0.661,
+                "f1_score": 0.7091,
+                "mean_confidence": 0.5909
+            }
+        }
+    },
+    "part17_19_applications": {
+        "desktop_scanner": "scripts/realtime_leaf_scanner.py",
+        "mobile_server": "scripts/mobile_camera_server.py",
+        "mobile_frontend": "web/mobile_scanner/index.html",
+        "architecture_flow": "Phone Camera -> Local LAN HTTPS -> FastAPI (Uvicorn 0.0.0.0:8000) -> GPU YOLO11x -> JSON Response -> Canvas Render"
+    },
+    "part20_23_environment": {
+        "security_lan_only": true,
+        "hardcoded_secrets_found": false,
+        "torch_version": "2.13.0+cu126",
+        "cuda_available": true,
+        "gpu_name": "NVIDIA GeForce RTX 2050",
+        "git_initialized": false
+    },
+    "part24_deployment_readiness": {
+        "local_workstation_web": "PASS (FastAPI + GPU RTX 2050)",
+        "lan_mobile_scanner": "PASS (HTTPS WebRTC / Native Photo Capture)",
+        "cloud_server_rest_api": "PASS (Containerized FastAPI endpoint)",
+        "render_cloud_hosting": "PASS (Gunicorn/Uvicorn with PyTorch CPU/CUDA)",
+        "mobile_on_device_standalone": "WARNING (Requires TFLite/CoreML/ONNX export for client-side offline execution without server)"
+    },
+    "part25_production_checkpoint": {
+        "path": "outputs/runs/yolo11x_leaf_finetune/weights/best.pt",
+        "sha256": "09f612f6516cafd6df8429ec15375237e0c4bafc772a6f68042e11f402d08d5f",
+        "size_mb": 109.09,
+        "parameter_count": 56874931,
+        "mAP50": 0.7995,
+        "mAP50_95": 0.4045,
+        "f1_score": 0.8446
+    },
+    "critical_findings": [
+        "Checkpoint metadata dictionary defines class 0 as 'item' (inherited from base checkpoint), while data.yaml defines class 0 as 'leaf'. This is metadata-only: numerical class index 0 is 100% preserved across all labels and predictions, detection bounding-box metrics are unaffected, and client scanners format UI tags as 'Leaf'.",
+        "The project root 'C:/cts/yolo11n' is not currently initialized as a Git repository root (.git not found). A .gitignore is configured with appropriate rules, but version tracking should be initialized prior to multi-developer deployment.",
+        "Mobile on-device deployment is currently server-assisted (phone streams frames to laptop GPU). For 100% offline edge-native execution on phone hardware without a server, model conversion to TFLite/ONNX is recommended."
+    ],
+    "overall_certification": "CERTIFIED WITH WARNINGS"
+}

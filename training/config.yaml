@@ -1,0 +1,67 @@
+# ==============================================================================
+# YOLO Leaf Detection Training Configuration: training/config.yaml
+# ==============================================================================
+# Purpose:
+#   Authoritative hyperparameter defaults, augmentation settings, and optimization
+#   parameters for manual or scripted fine-tuning of YOLO leaf detectors.
+#
+# Dataset Reference:
+#   data/yolo_leaf_dataset/data.yaml (Frozen: 243 Train / 52 Val / 52 Test)
+#
+# Windows Compatibility Notice:
+#   'workers: 0' is configured to guarantee deadlock-free single-process
+#   dataloading on Windows systems.
+# ==============================================================================
+
+# Core Training Setup
+model: checkpoints/yolo11x_leaf.pt  # Initial model checkpoint (swap to 'yolo11n.pt' for nano)
+data: data/yolo_leaf_dataset/data.yaml # Path to verified dataset configuration YAML
+epochs: 100                         # Maximum training epochs
+patience: 20                        # Early stopping patience on validation mAP50-95
+batch: 4                            # Batch size (4 for YOLO11x on 4GB VRAM; 16 for YOLO11n)
+imgsz: 640                          # Input image resolution (square 640x640)
+save: true                          # Automatically save best.pt and last.pt checkpoints
+save_period: -1                     # Save checkpoint interval (-1 = best and last only)
+cache: false                        # Cache images to RAM/disk (uses .cache files)
+device: 0                           # Compute device index (0 for GPU, 'cpu' for CPU)
+workers: 0                          # Number of dataloader workers (0 is required on Windows)
+project: outputs/runs               # Root directory for training run artifacts
+name: yolo11x_leaf_finetune         # Experiment folder name under project directory
+exist_ok: true                      # Increment or reuse run folder without error
+pretrained: true                    # Transfer learning from initialized checkpoint weights
+optimizer: AdamW                    # Optimizer ('AdamW', 'SGD', or 'auto')
+verbose: true                       # Print detailed training and validation logs
+seed: 42                            # Deterministic random seed
+deterministic: true                 # Enforce reproducible CUDA algorithm execution
+single_cls: true                    # Single-class leaf detection (nc=1)
+val: true                           # Run validation on VAL split at the end of every epoch
+amp: true                           # Automatic Mixed Precision (FP16) for fast GPU throughput
+
+# Learning Rate & Optimizer Hyperparameters
+lr0: 0.002                          # Initial learning rate (0.002 for AdamW)
+lrf: 0.01                           # Final learning rate fraction (lr_final = lr0 * lrf)
+momentum: 0.900                     # Momentum / Adam beta1
+weight_decay: 0.0005                # L2 regularization weight decay
+warmup_epochs: 3.0                  # Linear learning rate warmup duration
+warmup_momentum: 0.8                # Initial warmup momentum
+warmup_bias_lr: 0.1                 # Initial warmup bias learning rate
+
+# Loss Function Balancing
+box: 7.5                            # Bounding box loss gain (CIoU loss component)
+cls: 0.5                            # Classification loss gain (BCE loss component)
+dfl: 1.5                            # Distribution Focal Loss gain (box boundary refinement)
+
+# Augmentation Parameters (Tailored for Natural Plant Rosettes & Canopies)
+hsv_h: 0.015                        # HSV-Hue augmentation fraction
+hsv_s: 0.700                        # HSV-Saturation augmentation fraction
+hsv_v: 0.400                        # HSV-Value (brightness) augmentation fraction
+degrees: 15.0                       # Rotation angle (+/- 15 degrees for varying orientations)
+translate: 0.100                    # Translation fraction (+/- 10% translation)
+scale: 0.500                        # Image scale / zoom jitter gain (0.5 = 50% to 150%)
+shear: 0.0                          # Shear angle (+/- degrees)
+perspective: 0.0                    # Perspective distortion fraction
+flipud: 0.0                         # Vertical flip probability (0.0 preserves top-down anatomy)
+fliplr: 0.5                         # Horizontal flip probability (50% mirror symmetry)
+mosaic: 1.0                         # Mosaic 4-image grid augmentation probability
+mixup: 0.0                          # Mixup blending probability (0.0 prevents phantom overlap)
+copy_paste: 0.0                     # Copy-paste augmentation probability

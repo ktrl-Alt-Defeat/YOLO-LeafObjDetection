@@ -1,0 +1,7 @@
+path: C:/cts/yolo11n/data/yolo_leaf_dataset
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: leaf
+nc: 1
