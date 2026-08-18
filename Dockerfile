@@ -27,7 +27,6 @@ RUN pip install --no-cache-dir --upgrade pip && \
 
 # Copy application files
 COPY app.py .
-COPY web/ ./web/
 COPY configs/ ./configs/
 
 # Pre-create output directories

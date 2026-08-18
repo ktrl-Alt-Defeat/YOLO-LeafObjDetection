@@ -1,19 +1,24 @@
 """
 ==============================================================================
-YOLO11x Plant Leaf Detector — Cloud Web Service (Railway / FastAPI)
+YOLO11x Plant Leaf Detector — Headless FastAPI REST API Backend
 ==============================================================================
 
 Model Source:
     Hugging Face: https://huggingface.co/gokulrsa/plant-leaf-yolo11x-detector
     Checkpoint:   best.pt (56.87M parameters fine-tuned on plant leaves)
 
-Features:
-    - Non-blocking background weights download from Hugging Face Hub.
-    - Instant server startup (< 0.2s) & immediate HTTP 200 healthcheck.
-    - High-throughput streaming frame inference (/api/predict).
-    - Full-resolution photo capture & leaf crop ROI extraction (/api/capture).
-    - Real-time mobile scanner web app served at root (/).
-    - Dynamic port resolution ($PORT) binding to 0.0.0.0 for Railway cloud deployment.
+API Documentation:
+    - Swagger UI: /docs
+    - ReDoc:      /redoc
+    - OpenAPI:    /openapi.json
+
+REST Endpoints:
+    - GET  /                   -> API Overview & Endpoints Directory (JSON)
+    - GET  /api/health         -> Immediate HTTP 200 Healthcheck (JSON)
+    - GET  /api/model/info     -> Model Architecture & Weights Metadata (JSON)
+    - POST /api/predict        -> Real-Time Leaf Object Detection (JSON)
+    - POST /api/capture        -> Leaf Detection & ROI Crop Extraction (JSON)
+    - GET  /api/captures/recent-> List of Recent Saved Captures (JSON)
 ==============================================================================
 """
 
@@ -39,14 +44,12 @@ from PIL import Image, ImageDraw
 from ultralytics import YOLO
 
 import uvicorn
-from fastapi import FastAPI, File, UploadFile, Form, Query
-from fastapi.responses import HTMLResponse, JSONResponse, FileResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi import FastAPI, File, UploadFile, Form, Query, HTTPException
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
-# Define Base Paths relative to this script
+# Define Base Paths
 BASE_DIR = Path(__file__).resolve().parent
-STATIC_DIR = BASE_DIR / "web" / "mobile_scanner"
 WEIGHTS_DIR = BASE_DIR / "weights"
 CAPTURES_DIR = BASE_DIR / "outputs" / "captures"
 RAW_DIR = CAPTURES_DIR / "raw"
@@ -95,7 +98,7 @@ def download_hf_model(repo_id: str, filename: str, destination_path: Path) -> Pa
     try:
         req = urllib.request.Request(
             url,
-            headers={"User-Agent": "YOLO11x-Railway-Leaf-Detector/2.0"}
+            headers={"User-Agent": "YOLO11x-Leaf-API/2.0"}
         )
         with urllib.request.urlopen(req) as response, open(temp_path, "wb") as out_file:
             total_size = int(response.headers.get("Content-Length", 0))
@@ -264,7 +267,7 @@ class ModelManager:
             "fps": round(1000.0 / max(1.0, latency_ms), 1),
             "leaf_count": len(predictions),
             "predictions": predictions,
-            "image_dims": [W, H]
+            "image_dims": {"width": W, "height": H}
         }
 
     def process_and_save_capture(
@@ -272,7 +275,7 @@ class ModelManager:
         img_pil: Image.Image,
         conf: float = 0.35,
         imgsz: int = 640,
-        is_auto: bool = False,
+        save_crops: bool = True,
         crop_padding: float = 0.08
     ) -> Dict[str, Any]:
         """
@@ -282,13 +285,12 @@ class ModelManager:
         - Crops isolated leaf ROI patches (Stage 1 output for disease diagnosis)
         - Saves annotated image with bounding boxes
         - Saves JSON audit log
-        - Returns base64 thumbnail of primary crop for instant mobile UI inspection
+        - Returns base64 thumbnail of primary crop
         """
         self.ensure_ready(timeout=60.0)
 
         timestamp_str = time.strftime("%Y%m%d_%H%M%S") + f"_{int(time.time() * 1000) % 1000:03d}"
         capture_id = f"capture_{timestamp_str}"
-        mode_label = "AUTO" if is_auto else "MANUAL"
 
         W, H = img_pil.size
         t0 = time.perf_counter()
@@ -340,35 +342,36 @@ class ModelManager:
                 }
                 predictions.append(pred_item)
 
-                # 3. Extract High-Res Cropped Leaf ROI
-                bw = bx2 - bx1
-                bh = by2 - by1
-                pad_x = bw * crop_padding
-                pad_y = bh * crop_padding
+                if save_crops:
+                    # 3. Extract High-Res Cropped Leaf ROI
+                    bw = bx2 - bx1
+                    bh = by2 - by1
+                    pad_x = bw * crop_padding
+                    pad_y = bh * crop_padding
 
-                crop_x1 = max(0, int(bx1 - pad_x))
-                crop_y1 = max(0, int(by1 - pad_y))
-                crop_x2 = min(W, int(bx2 + pad_x))
-                crop_y2 = min(H, int(by2 + pad_y))
+                    crop_x1 = max(0, int(bx1 - pad_x))
+                    crop_y1 = max(0, int(by1 - pad_y))
+                    crop_x2 = min(W, int(bx2 + pad_x))
+                    crop_y2 = min(H, int(by2 + pad_y))
 
-                crop_pil = img_pil.crop((crop_x1, crop_y1, crop_x2, crop_y2))
-                crop_filename = f"{capture_id}_leaf_{i+1:02d}.jpg"
-                crop_path = CROPS_DIR / crop_filename
-                crop_pil.save(crop_path, format="JPEG", quality=95)
-                crop_files.append(f"/captures/crops/{crop_filename}")
+                    crop_pil = img_pil.crop((crop_x1, crop_y1, crop_x2, crop_y2))
+                    crop_filename = f"{capture_id}_leaf_{i+1:02d}.jpg"
+                    crop_path = CROPS_DIR / crop_filename
+                    crop_pil.save(crop_path, format="JPEG", quality=95)
+                    crop_files.append(str(crop_path.relative_to(BASE_DIR)).replace("\\", "/"))
 
-                if i == 0:
-                    buffered = io.BytesIO()
-                    crop_pil.save(buffered, format="JPEG", quality=85)
-                    primary_crop_b64 = "data:image/jpeg;base64," + base64.b64encode(buffered.getvalue()).decode("utf-8")
+                    if i == 0:
+                        buffered = io.BytesIO()
+                        crop_pil.save(buffered, format="JPEG", quality=85)
+                        primary_crop_b64 = "data:image/jpeg;base64," + base64.b64encode(buffered.getvalue()).decode("utf-8")
 
-                crops_data.append({
-                    "crop_index": i + 1,
-                    "confidence": round(score, 4),
-                    "crop_file": crop_filename,
-                    "crop_url": f"/captures/crops/{crop_filename}",
-                    "crop_dimensions": [crop_pil.width, crop_pil.height]
-                })
+                    crops_data.append({
+                        "crop_index": i + 1,
+                        "confidence": round(score, 4),
+                        "crop_file": crop_filename,
+                        "crop_path": str(crop_path.relative_to(BASE_DIR)).replace("\\", "/"),
+                        "crop_dimensions": [crop_pil.width, crop_pil.height]
+                    })
 
                 # 4. Draw bounding box
                 color = "#00ff88" if score >= 0.55 else "#00e5ff"
@@ -387,13 +390,12 @@ class ModelManager:
         metadata = {
             "capture_id": capture_id,
             "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "mode": mode_label,
             "leaf_count": len(predictions),
             "latency_ms": round(latency_ms, 1),
             "image_dimensions": {"width": W, "height": H},
             "saved_files": {
-                "raw": f"/captures/raw/{raw_filename}",
-                "annotated": f"/captures/annotated/{annotated_filename}",
+                "raw": str(raw_path.relative_to(BASE_DIR)).replace("\\", "/"),
+                "annotated": str(annotated_path.relative_to(BASE_DIR)).replace("\\", "/"),
                 "crops": crop_files
             },
             "predictions": predictions,
@@ -402,19 +404,18 @@ class ModelManager:
         meta_path = METADATA_DIR / f"{capture_id}.json"
         meta_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
 
-        print(f"[{mode_label} CAPTURE] ID: {capture_id} | Detected: {len(predictions)} leaves | Latency: {latency_ms:.1f}ms", flush=True)
+        print(f"[CAPTURE SAVED] ID: {capture_id} | Detected: {len(predictions)} leaves | Latency: {latency_ms:.1f}ms", flush=True)
 
         return {
             "success": True,
             "capture_id": capture_id,
-            "mode": mode_label,
             "leaf_count": len(predictions),
             "latency_ms": round(latency_ms, 1),
-            "image_dims": [W, H],
+            "image_dims": {"width": W, "height": H},
             "predictions": predictions,
             "saved_files": metadata["saved_files"],
             "primary_crop_base64": primary_crop_b64,
-            "message": f"Successfully captured {len(predictions)} leaves & cropped ROIs."
+            "message": f"Successfully processed {len(predictions)} leaves & cropped ROIs."
         }
 
 
@@ -430,24 +431,28 @@ async def lifespan(app: FastAPI):
     """
     port = os.environ.get("PORT", "8000")
     print("==================================================================", flush=True)
-    print("🌿 Starting YOLO11x Plant Leaf Scanner Web Service...", flush=True)
+    print("🌿 Starting YOLO11x Plant Leaf Detector REST API...", flush=True)
     print(f" • Host: 0.0.0.0 | Port: {port}", flush=True)
     print(f" • Hugging Face Source: {HF_MODEL_REPO}/{HF_MODEL_FILE}", flush=True)
+    print(f" • Swagger UI Docs: http://0.0.0.0:{port}/docs", flush=True)
     print("==================================================================", flush=True)
     model_mgr.load_model_background()
     yield
-    print("Shutting down YOLO11x Web Service...", flush=True)
+    print("Shutting down YOLO11x REST API...", flush=True)
 
 
-# Initialize FastAPI App
+# Initialize FastAPI REST API App
 app = FastAPI(
-    title="YOLO11x Plant Leaf Detector — Cloud Web Service",
-    description="Fine-tuned YOLO11x model for real-time mobile plant leaf detection & crop extraction.",
+    title="YOLO11x Plant Leaf Detector REST API",
+    description="High-performance FastAPI REST backend for real-time leaf object detection and Stage 1 crop ROI extraction powered by fine-tuned YOLO11x.",
     version="2.0.0",
+    docs_url="/docs",
+    redoc_url="/redoc",
+    openapi_url="/openapi.json",
     lifespan=lifespan
 )
 
-# Enable CORS for cross-origin mobile and browser access
+# Enable CORS for cross-origin client integration (Mobile / React / Flutter / Web)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -456,22 +461,29 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Mount static web assets
-if STATIC_DIR.exists():
-    app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
-# Mount captures directory
-if CAPTURES_DIR.exists():
-    app.mount("/captures", StaticFiles(directory=str(CAPTURES_DIR)), name="captures")
-
-
-@app.get("/", response_class=HTMLResponse)
-async def serve_scanner_home():
-    """Serves the rich interactive mobile leaf scanner web application."""
-    index_file = STATIC_DIR / "index.html"
-    if index_file.exists():
-        return FileResponse(index_file)
-    return HTMLResponse("<h2>Leaf scanner interface not found at web/mobile_scanner/index.html</h2>", status_code=404)
+@app.get("/")
+async def api_root():
+    """
+    API Root Directory: Returns API status, documentation links, and available endpoints.
+    """
+    return {
+        "service": "YOLO11x Plant Leaf Detection REST API",
+        "status": "online",
+        "model_status": model_mgr.status,
+        "docs": {
+            "swagger_ui": "/docs",
+            "redoc": "/redoc",
+            "openapi_json": "/openapi.json"
+        },
+        "endpoints": {
+            "GET /api/health": "Health check & runtime metrics",
+            "GET /api/model/info": "Model architecture & weights metadata",
+            "POST /api/predict": "Real-time leaf detection on uploaded image",
+            "POST /api/capture": "Leaf localization & high-res crop extraction",
+            "GET /api/captures/recent": "List recent capture metadata logs"
+        }
+    }
 
 
 @app.get("/api/health")
@@ -497,11 +509,12 @@ async def health_check():
 
 @app.get("/api/model/info")
 async def model_info():
-    """Returns detailed information about the model architecture and training."""
+    """Returns detailed information about the model architecture, target class, and weights source."""
     return {
         "architecture": "YOLO11x Object Detection",
         "target_class": "leaf (index 0)",
         "source": f"https://huggingface.co/{HF_MODEL_REPO}",
+        "checkpoint_file": HF_MODEL_FILE,
         "status": model_mgr.status,
         "parameters": model_mgr.param_count,
         "weights_path": str(model_mgr.model_path),
@@ -512,11 +525,14 @@ async def model_info():
 
 @app.post("/api/predict")
 async def predict_frame(
-    file: UploadFile = File(...),
-    conf: float = Form(0.35),
-    imgsz: int = Form(640)
+    file: UploadFile = File(..., description="Image file (JPEG/PNG) to analyze"),
+    conf: float = Form(0.35, description="Confidence threshold (0.0 to 1.0)"),
+    imgsz: int = Form(640, description="Inference image resolution")
 ):
-    """Real-time streaming frame inference endpoint for live camera feed."""
+    """
+    Real-time leaf detection endpoint.
+    Accepts an image file and returns bounding box coordinates, confidence scores, and latency.
+    """
     try:
         image_bytes = await file.read()
         image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
@@ -528,15 +544,15 @@ async def predict_frame(
 
 @app.post("/api/capture")
 async def capture_photo(
-    file: UploadFile = File(...),
-    conf: float = Form(0.35),
-    imgsz: int = Form(640),
-    auto_capture: bool = Form(False)
+    file: UploadFile = File(..., description="High-resolution image file to process and crop"),
+    conf: float = Form(0.35, description="Confidence threshold (0.0 to 1.0)"),
+    imgsz: int = Form(640, description="Inference image resolution"),
+    save_crops: bool = Form(True, description="Whether to extract and save individual leaf ROI crops")
 ):
     """
-    High-resolution Photo Capture endpoint (Auto & Manual):
-    Receives photo from phone -> Saves raw image -> Runs YOLO11x ->
-    Crops leaf ROIs -> Saves annotated + crops + metadata -> Returns result with preview.
+    High-resolution Leaf Photo Capture & Crop Extraction endpoint:
+    Processes the image -> Runs YOLO11x -> Crops individual leaf ROI patches ->
+    Saves raw + annotated + crops + JSON metadata -> Returns result with base64 preview.
     """
     try:
         image_bytes = await file.read()
@@ -545,7 +561,7 @@ async def capture_photo(
             img_pil=image,
             conf=conf,
             imgsz=imgsz,
-            is_auto=auto_capture
+            save_crops=save_crops
         )
         return JSONResponse(result)
     except Exception as e:
@@ -554,7 +570,7 @@ async def capture_photo(
 
 
 @app.get("/api/captures/recent")
-async def get_recent_captures(limit: int = Query(10, ge=1, le=50)):
+async def get_recent_captures(limit: int = Query(10, ge=1, le=50, description="Maximum number of records to return")):
     """Returns list of recent captures saved on the server."""
     try:
         meta_files = sorted(METADATA_DIR.glob("*.json"), key=os.path.getmtime, reverse=True)[:limit]
@@ -576,7 +592,7 @@ def main():
     """
     port = int(os.environ.get("PORT", 8000))
     host = os.environ.get("HOST", "0.0.0.0")
-    print(f"Starting server on http://{host}:{port}", flush=True)
+    print(f"Starting YOLO11x REST API on http://{host}:{port}", flush=True)
     uvicorn.run(app, host=host, port=port, log_level="info")
 
 
