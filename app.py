@@ -8,11 +8,12 @@ Model Source:
     Checkpoint:   best.pt (56.87M parameters fine-tuned on plant leaves)
 
 Features:
-    - Automatic weights download & caching from Hugging Face Hub.
-    - High-throughput frame inference endpoint (/api/predict).
+    - Non-blocking background weights download from Hugging Face Hub.
+    - Instant server startup (< 0.2s) & immediate HTTP 200 healthcheck.
+    - High-throughput streaming frame inference (/api/predict).
     - Full-resolution photo capture & leaf crop ROI extraction (/api/capture).
     - Real-time mobile scanner web app served at root (/).
-    - Dynamic port resolution ($PORT) for seamless Railway cloud deployment.
+    - Dynamic port resolution ($PORT) binding to 0.0.0.0 for Railway cloud deployment.
 ==============================================================================
 """
 
@@ -22,9 +23,11 @@ import io
 import time
 import json
 import base64
+import threading
 import urllib.request
 from pathlib import Path
 from typing import Optional, List, Dict, Any
+from contextlib import asynccontextmanager
 
 # Prevent Ultralytics auto-install / analytics checks in cloud runtime
 os.environ["YOLO_AUTOINSTALL"] = "0"
@@ -40,7 +43,6 @@ from fastapi import FastAPI, File, UploadFile, Form, Query
 from fastapi.responses import HTMLResponse, JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
-from contextlib import asynccontextmanager
 
 # Define Base Paths relative to this script
 BASE_DIR = Path(__file__).resolve().parent
@@ -80,8 +82,7 @@ def download_hf_model(repo_id: str, filename: str, destination_path: Path) -> Pa
         downloaded = hf_hub_download(
             repo_id=repo_id,
             filename=filename,
-            local_dir=str(destination_path.parent),
-            local_dir_use_symlinks=False
+            local_dir=str(destination_path.parent)
         )
         print(f"[Model Loader] Successfully downloaded via huggingface_hub: {downloaded}", flush=True)
         return Path(downloaded)
@@ -94,7 +95,7 @@ def download_hf_model(repo_id: str, filename: str, destination_path: Path) -> Pa
     try:
         req = urllib.request.Request(
             url,
-            headers={"User-Agent": "YOLO11x-Render-Leaf-Detector/1.0"}
+            headers={"User-Agent": "YOLO11x-Railway-Leaf-Detector/2.0"}
         )
         with urllib.request.urlopen(req) as response, open(temp_path, "wb") as out_file:
             total_size = int(response.headers.get("Content-Length", 0))
@@ -111,7 +112,7 @@ def download_hf_model(repo_id: str, filename: str, destination_path: Path) -> Pa
                 out_file.write(chunk)
                 downloaded_bytes += len(chunk)
 
-                if time.time() - last_print > 1.5 or downloaded_bytes == total_size:
+                if time.time() - last_print > 2.0 or downloaded_bytes == total_size:
                     pct = (downloaded_bytes / total_size * 100) if total_size else 0
                     print(f" • Download Progress: {downloaded_bytes / 1e6:.1f} MB / {total_size / 1e6:.1f} MB ({pct:.1f}%)", flush=True)
                     last_print = time.time()
@@ -129,64 +130,101 @@ def download_hf_model(repo_id: str, filename: str, destination_path: Path) -> Pa
 
 
 class ModelManager:
-    """Manages YOLO11x model loading, GPU/CPU inference, and leaf crop extraction."""
+    """
+    Manages YOLO11x model loading asynchronously without blocking web server startup.
+    Provides thread-safe access and warmup.
+    """
     def __init__(self):
         self.model: Optional[YOLO] = None
         self.model_path: Optional[Path] = None
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.device_name = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU"
         self.param_count = 0
+        self.status = "unloaded"  # "unloaded", "loading", "ready", "error"
+        self.error_message: Optional[str] = None
+        self._lock = threading.Lock()
+        self._ready_event = threading.Event()
+
+    def load_model_background(self):
+        """Spawns background thread so HTTP server and healthcheck start instantly."""
+        thread = threading.Thread(target=self.load_model, daemon=True, name="ModelLoaderThread")
+        thread.start()
 
     def load_model(self):
-        # 1. Check custom path if provided
-        candidate_paths = []
-        if CUSTOM_MODEL_PATH:
-            candidate_paths.append(Path(CUSTOM_MODEL_PATH))
+        """Loads model weights and runs warmup."""
+        with self._lock:
+            if self.status == "ready" and self.model is not None:
+                return
+            self.status = "loading"
+            print(f"[Model Loader] Starting model initialization in background...", flush=True)
 
-        candidate_paths.extend([
-            WEIGHTS_DIR / HF_MODEL_FILE,
-            BASE_DIR / "checkpoints" / "best.pt",
-            BASE_DIR / "checkpoints" / "yolo11x_leaf.pt",
-            BASE_DIR / "outputs" / "runs" / "yolo11x_leaf_finetune" / "weights" / "best.pt",
-        ])
-
-        found_path = None
-        for p in candidate_paths:
-            if p.exists() and p.stat().st_size > 1000000:
-                found_path = p
-                break
-
-        if not found_path:
-            # Download from Hugging Face
-            target_path = WEIGHTS_DIR / HF_MODEL_FILE
-            found_path = download_hf_model(HF_MODEL_REPO, HF_MODEL_FILE, target_path)
-
-        self.model_path = found_path
-        print(f"[Model Loader] Initializing YOLO11x model from: {self.model_path}...", flush=True)
-        self.model = YOLO(str(self.model_path))
-        self.param_count = sum(p.numel() for p in self.model.model.parameters())
-
-        # Optimize for CPU inference if running on Render CPU tier
-        if self.device == "cpu":
             try:
-                torch.set_num_threads(min(4, os.cpu_count() or 2))
-            except Exception:
-                pass
+                candidate_paths = []
+                if CUSTOM_MODEL_PATH:
+                    candidate_paths.append(Path(CUSTOM_MODEL_PATH))
 
-        # Warmup
-        print("[Model Loader] Running warmup inference...", flush=True)
-        dummy_tensor = torch.zeros((1, 3, 640, 640), device=self.device)
-        with torch.inference_mode():
-            for _ in range(2):
-                _ = self.model.predict(dummy_tensor, verbose=False)
+                candidate_paths.extend([
+                    WEIGHTS_DIR / HF_MODEL_FILE,
+                    BASE_DIR / "checkpoints" / "best.pt",
+                    BASE_DIR / "checkpoints" / "yolo11x_leaf.pt",
+                    BASE_DIR / "outputs" / "runs" / "yolo11x_leaf_finetune" / "weights" / "best.pt",
+                ])
 
-        print(f"[Model Loader] Model ready! ({self.param_count / 1e6:.2f}M params) Device: {self.device} ({self.device_name})\n", flush=True)
+                found_path = None
+                for p in candidate_paths:
+                    if p.exists() and p.stat().st_size > 1000000:
+                        found_path = p
+                        break
+
+                if not found_path:
+                    # Download from Hugging Face
+                    target_path = WEIGHTS_DIR / HF_MODEL_FILE
+                    found_path = download_hf_model(HF_MODEL_REPO, HF_MODEL_FILE, target_path)
+
+                self.model_path = found_path
+                print(f"[Model Loader] Loading YOLO11x weights from: {self.model_path}...", flush=True)
+                self.model = YOLO(str(self.model_path))
+                self.param_count = sum(p.numel() for p in self.model.model.parameters())
+
+                # CPU thread tuning
+                if self.device == "cpu":
+                    try:
+                        torch.set_num_threads(min(4, os.cpu_count() or 2))
+                    except Exception:
+                        pass
+
+                # Warmup
+                print("[Model Loader] Running warmup inference...", flush=True)
+                dummy_tensor = torch.zeros((1, 3, 640, 640), device=self.device)
+                with torch.inference_mode():
+                    for _ in range(2):
+                        _ = self.model.predict(dummy_tensor, verbose=False)
+
+                self.status = "ready"
+                self._ready_event.set()
+                print(f"[Model Loader] Model ready! ({self.param_count / 1e6:.2f}M params) Device: {self.device} ({self.device_name})\n", flush=True)
+            except Exception as e:
+                self.status = "error"
+                self.error_message = str(e)
+                print(f"[Model Loader] ERROR loading model: {e}", flush=True)
+
+    def ensure_ready(self, timeout: float = 120.0):
+        """Ensures model is initialized before running inference."""
+        if self.status == "ready" and self.model is not None:
+            return
+        if self.status == "unloaded":
+            self.load_model_background()
+
+        # Wait for background thread to complete
+        is_ready = self._ready_event.wait(timeout=timeout)
+        if not is_ready or self.model is None:
+            if self.error_message:
+                raise RuntimeError(f"Model initialization failed: {self.error_message}")
+            raise TimeoutError("Model is still downloading/loading from Hugging Face. Please retry shortly.")
 
     def predict_image(self, img_pil: Image.Image, conf: float = 0.35, imgsz: int = 640) -> Dict[str, Any]:
         """Runs fast inference on a PIL image frame."""
-        if self.model is None:
-            print("[Model Loader] Lazy loading model on first request...", flush=True)
-            self.load_model()
+        self.ensure_ready(timeout=60.0)
 
         W, H = img_pil.size
         t0 = time.perf_counter()
@@ -246,16 +284,14 @@ class ModelManager:
         - Saves JSON audit log
         - Returns base64 thumbnail of primary crop for instant mobile UI inspection
         """
+        self.ensure_ready(timeout=60.0)
+
         timestamp_str = time.strftime("%Y%m%d_%H%M%S") + f"_{int(time.time() * 1000) % 1000:03d}"
         capture_id = f"capture_{timestamp_str}"
         mode_label = "AUTO" if is_auto else "MANUAL"
 
         W, H = img_pil.size
         t0 = time.perf_counter()
-
-        if self.model is None:
-            print("[Model Loader] Lazy loading model on first capture...", flush=True)
-            self.load_model()
 
         # 1. Save Raw Full-Res Image
         raw_filename = f"{capture_id}_raw.jpg"
@@ -388,11 +424,17 @@ model_mgr = ModelManager()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Initializes model on server startup."""
+    """
+    Initializes model in background thread on server startup.
+    Allows Uvicorn to bind to 0.0.0.0:$PORT immediately (<0.2s) so healthcheck passes instantly.
+    """
+    port = os.environ.get("PORT", "8000")
     print("==================================================================", flush=True)
     print("🌿 Starting YOLO11x Plant Leaf Scanner Web Service...", flush=True)
+    print(f" • Host: 0.0.0.0 | Port: {port}", flush=True)
+    print(f" • Hugging Face Source: {HF_MODEL_REPO}/{HF_MODEL_FILE}", flush=True)
     print("==================================================================", flush=True)
-    model_mgr.load_model()
+    model_mgr.load_model_background()
     yield
     print("Shutting down YOLO11x Web Service...", flush=True)
 
@@ -434,16 +476,18 @@ async def serve_scanner_home():
 
 @app.get("/api/health")
 async def health_check():
-    """Returns server health status, Hugging Face model metadata, and runtime metrics."""
-    if model_mgr.model is None:
-        model_mgr.load_model()
+    """
+    Immediate HTTP 200 healthcheck endpoint for Railway / Cloud monitoring.
+    Never blocks on model download or disk I/O, ensuring healthchecks pass instantly.
+    """
     uptime_sec = round(time.time() - START_TIME, 1)
     return {
         "status": "healthy",
         "service": "YOLO11x Plant Leaf Detector",
+        "model_status": model_mgr.status,
         "huggingface_repo": HF_MODEL_REPO,
         "model_file": HF_MODEL_FILE,
-        "parameters_million": round(model_mgr.param_count / 1e6, 2),
+        "parameters_million": round(model_mgr.param_count / 1e6, 2) if model_mgr.param_count else 56.87,
         "device": model_mgr.device_name,
         "cuda_available": torch.cuda.is_available(),
         "uptime_seconds": uptime_sec,
@@ -454,12 +498,11 @@ async def health_check():
 @app.get("/api/model/info")
 async def model_info():
     """Returns detailed information about the model architecture and training."""
-    if model_mgr.model is None:
-        model_mgr.load_model()
     return {
         "architecture": "YOLO11x Object Detection",
         "target_class": "leaf (index 0)",
         "source": f"https://huggingface.co/{HF_MODEL_REPO}",
+        "status": model_mgr.status,
         "parameters": model_mgr.param_count,
         "weights_path": str(model_mgr.model_path),
         "pipeline_stage": "Stage 1 (Leaf Localization & High-Res Crop Extraction)",
@@ -527,11 +570,14 @@ async def get_recent_captures(limit: int = Query(10, ge=1, le=50)):
 
 
 def main():
-    """Runs the server locally or in production."""
+    """
+    Production entrypoint for Railway and Docker.
+    Reads $PORT dynamically from environment and binds to 0.0.0.0.
+    """
     port = int(os.environ.get("PORT", 8000))
     host = os.environ.get("HOST", "0.0.0.0")
-    print(f"Binding YOLO11x server to http://{host}:{port}", flush=True)
-    uvicorn.run("app:app", host=host, port=port, log_level="info", reload=False)
+    print(f"Starting server on http://{host}:{port}", flush=True)
+    uvicorn.run(app, host=host, port=port, log_level="info")
 
 
 if __name__ == "__main__":

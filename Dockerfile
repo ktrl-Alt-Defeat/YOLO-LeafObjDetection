@@ -1,5 +1,5 @@
 # ==============================================================================
-# Production Dockerfile — YOLO11x Plant Leaf Detector for Render / Cloud Run
+# Production Dockerfile — YOLO11x Plant Leaf Detector for Railway / Cloud Run
 # ==============================================================================
 FROM python:3.10-slim
 
@@ -8,7 +8,7 @@ ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     YOLO_AUTOINSTALL=0 \
     ULTRALYTICS_AUTOINSTALL=0 \
-    PORT=10000
+    PORT=8000
 
 # Install essential system dependencies for OpenCV and PyTorch
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -33,8 +33,8 @@ COPY configs/ ./configs/
 # Pre-create output directories
 RUN mkdir -p /app/weights /app/outputs/captures/raw /app/outputs/captures/annotated /app/outputs/captures/crops /app/outputs/captures/metadata
 
-# Expose port (Render sets $PORT dynamically)
-EXPOSE 10000
+# Expose default port (Railway injects $PORT dynamically)
+EXPOSE 8000
 
-# Start FastAPI server using dynamic $PORT
-CMD ["sh", "-c", "uvicorn app:app --host 0.0.0.0 --port ${PORT:-10000} --workers 1"]
+# Start server using python app.py (reads $PORT dynamically and binds to 0.0.0.0)
+CMD ["python", "app.py"]
