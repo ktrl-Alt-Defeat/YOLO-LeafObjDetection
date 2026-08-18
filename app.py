@@ -1,6 +1,6 @@
 """
 ==============================================================================
-YOLO11x Plant Leaf Detector — Cloud & Web Service Backend (Render / FastAPI)
+YOLO11x Plant Leaf Detector — Cloud Web Service (Railway / FastAPI)
 ==============================================================================
 
 Model Source:
@@ -12,7 +12,7 @@ Features:
     - High-throughput frame inference endpoint (/api/predict).
     - Full-resolution photo capture & leaf crop ROI extraction (/api/capture).
     - Real-time mobile scanner web app served at root (/).
-    - Dynamic port resolution ($PORT) for seamless Render cloud deployment.
+    - Dynamic port resolution ($PORT) for seamless Railway cloud deployment.
 ==============================================================================
 """
 
