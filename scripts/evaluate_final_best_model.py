@@ -811,7 +811,11 @@ def evaluate_final_best_model(
 
 
 if __name__ == "__main__":
-    ckpt = Path("outputs/runs/yolo11x_leaf_finetune/weights/best.pt")
+    ckpt = Path("checkpoints/best.pt")
+    if not ckpt.exists():
+        fallback = Path("outputs/runs/yolo11x_leaf_finetune/weights/best.pt")
+        if fallback.exists():
+            ckpt = fallback
     d_yaml = Path("data/yolo_leaf_dataset/data.yaml")
     m_dir = Path("outputs/metrics")
     p_dir = Path("outputs/predictions/final_best_model_evaluation")

@@ -263,7 +263,7 @@ results = model.predict(source="sample_leaf.jpg", conf=0.35)
 To launch the real-time webcam scanner with EMA coordinate smoothing and stability tracking:
 
 ```powershell
-python scripts/realtime_leaf_scanner.py --model outputs/runs/yolo11x_leaf_finetune/weights/best.pt --conf 0.35 --cam-id 0
+python scripts/realtime_leaf_scanner.py --model checkpoints/best.pt --conf 0.35 --camera 0
 ```
 
 ### 8.4 Mobile HTTPS LAN Scanner
@@ -272,7 +272,7 @@ To stream high-resolution live video from any mobile phone (iOS / Android) over 
 
 ```powershell
 # 1. Start the secure HTTPS FastAPI inference server
-python scripts/mobile_camera_server.py --port 8000 --model outputs/runs/yolo11x_leaf_finetune/weights/best.pt
+python scripts/mobile_camera_server.py --port 8000 --model checkpoints/best.pt
 
 # 2. Connect from your mobile browser:
 # https://<YOUR_LOCAL_IP>:8000

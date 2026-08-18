@@ -25,7 +25,7 @@ The backend automatically downloads and caches the model weights (`best.pt`, 56.
 ```
 
 1. **Headless REST API**: Zero frontend dependencies. Pure, lightning-fast JSON endpoints with auto-generated interactive **Swagger UI (`/docs`)** and **ReDoc (`/redoc`)**.
-2. **Zero Large Files in Git**: You don't need to commit the 109MB model weight file to GitHub. On container boot, FastAPI automatically streams and caches `best.pt` directly from Hugging Face into `weights/best.pt`.
+2. **Zero Large Files in Git**: You don't need to commit the 109MB model weight file to GitHub. On container boot, FastAPI automatically streams and caches `best.pt` directly from Hugging Face into `checkpoints/best.pt`.
 3. **Instant Healthchecks**: The server starts listening on `0.0.0.0:$PORT` in milliseconds, returning immediate HTTP 200 on `/api/health`.
 
 ---

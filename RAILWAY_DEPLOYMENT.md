@@ -26,7 +26,7 @@ The backend automatically streams and caches the model weights directly from you
 
 - **Automatic SSL / HTTPS Domain**: Railway automatically provisions a free public domain (`https://<project-name>.up.railway.app`) with managed TLS, giving smartphones (iOS Safari & Android Chrome) permission to open the rear camera (`getUserMedia`) securely.
 - **Automated Nixpacks / Docker Build**: Railway uses `nixpacks.toml` (or `Dockerfile`) to install OpenCV system dependencies (`glib`, `libGL`, `ffmpeg`) and Python 3.10 libraries.
-- **Dynamic Weight Caching**: On initial boot, FastAPI downloads and caches `best.pt` directly from Hugging Face into `weights/best.pt`.
+- **Dynamic Weight Caching**: On initial boot, FastAPI downloads and caches `best.pt` directly from Hugging Face into `checkpoints/best.pt`.
 
 ---
 

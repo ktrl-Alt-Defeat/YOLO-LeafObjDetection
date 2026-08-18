@@ -50,14 +50,14 @@ from fastapi.middleware.cors import CORSMiddleware
 
 # Define Base Paths
 BASE_DIR = Path(__file__).resolve().parent
-WEIGHTS_DIR = BASE_DIR / "weights"
+CHECKPOINTS_DIR = BASE_DIR / "checkpoints"
 CAPTURES_DIR = BASE_DIR / "outputs" / "captures"
 RAW_DIR = CAPTURES_DIR / "raw"
 ANNOTATED_DIR = CAPTURES_DIR / "annotated"
 CROPS_DIR = CAPTURES_DIR / "crops"
 METADATA_DIR = CAPTURES_DIR / "metadata"
 
-for d in [WEIGHTS_DIR, RAW_DIR, ANNOTATED_DIR, CROPS_DIR, METADATA_DIR]:
+for d in [CHECKPOINTS_DIR, RAW_DIR, ANNOTATED_DIR, CROPS_DIR, METADATA_DIR]:
     d.mkdir(parents=True, exist_ok=True)
 
 # Configuration from Environment Variables
@@ -167,7 +167,7 @@ class ModelManager:
                     candidate_paths.append(Path(CUSTOM_MODEL_PATH))
 
                 candidate_paths.extend([
-                    WEIGHTS_DIR / HF_MODEL_FILE,
+                    CHECKPOINTS_DIR / HF_MODEL_FILE,
                     BASE_DIR / "checkpoints" / "best.pt",
                     BASE_DIR / "checkpoints" / "yolo11x_leaf.pt",
                     BASE_DIR / "outputs" / "runs" / "yolo11x_leaf_finetune" / "weights" / "best.pt",
@@ -181,7 +181,7 @@ class ModelManager:
 
                 if not found_path:
                     # Download from Hugging Face
-                    target_path = WEIGHTS_DIR / HF_MODEL_FILE
+                    target_path = CHECKPOINTS_DIR / HF_MODEL_FILE
                     found_path = download_hf_model(HF_MODEL_REPO, HF_MODEL_FILE, target_path)
 
                 self.model_path = found_path

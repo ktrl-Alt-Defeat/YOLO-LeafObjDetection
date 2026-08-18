@@ -67,7 +67,12 @@ def run_module5_audit():
     print("=" * 65, flush=True)
 
     # 1. Paths & Output Directories
-    checkpoint_path = Path("outputs/runs/yolo11x_leaf_finetune/weights/best.pt")
+    checkpoint_path = Path("checkpoints/best.pt")
+    if not checkpoint_path.exists():
+        fallback_path = Path("outputs/runs/yolo11x_leaf_finetune/weights/best.pt")
+        if fallback_path.exists():
+            checkpoint_path = fallback_path
+
     dataset_yaml_path = Path("data/yolo_leaf_dataset/data.yaml")
     metrics_dir = Path("outputs/metrics")
     viz_errors_dir = Path("outputs/visualizations/module5_errors")

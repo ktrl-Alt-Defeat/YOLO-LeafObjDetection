@@ -30,7 +30,7 @@ COPY app.py .
 COPY configs/ ./configs/
 
 # Pre-create output directories
-RUN mkdir -p /app/weights /app/outputs/captures/raw /app/outputs/captures/annotated /app/outputs/captures/crops /app/outputs/captures/metadata
+RUN mkdir -p /app/checkpoints /app/outputs/captures/raw /app/outputs/captures/annotated /app/outputs/captures/crops /app/outputs/captures/metadata
 
 # Expose default port (Railway injects $PORT dynamically)
 EXPOSE 8000

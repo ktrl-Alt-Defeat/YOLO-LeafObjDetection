@@ -145,7 +145,7 @@ def ensure_ssl_certificates(cert_file: Path, key_file: Path, host_ip: str):
 
 # Global Model Manager
 class ModelManager:
-    def __init__(self, model_path: str = "outputs/runs/yolo11x_leaf_finetune/weights/best.pt"):
+    def __init__(self, model_path: str = "checkpoints/best.pt"):
         self.model_path = Path(model_path)
         self.model: Optional[YOLO] = None
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -154,9 +154,17 @@ class ModelManager:
 
     def load_model(self):
         if not self.model_path.exists():
-            backup_p = Path("outputs/runs/yolo11x_leaf_50epochs_backup/weights/best.pt")
-            if backup_p.exists():
-                self.model_path = backup_p
+            candidates = [
+                Path("checkpoints/best.pt"),
+                Path("checkpoints/yolo11x_leaf.pt"),
+                Path("outputs/runs/yolo11x_leaf_finetune/weights/best.pt"),
+                Path("outputs/runs/yolo11x_leaf_50epochs_backup/weights/best.pt"),
+            ]
+            for c in candidates:
+                if c.exists() and c.stat().st_size > 1000000:
+                    print(f"Notice: Primary model path '{self.model_path}' not found. Using '{c}'.", flush=True)
+                    self.model_path = c
+                    break
 
         print(f"Loading YOLO11x model from: {self.model_path}...", flush=True)
         self.model = YOLO(str(self.model_path))
@@ -480,7 +488,7 @@ async def get_recent_captures(limit: int = Query(10, ge=1, le=50)):
 
 def parse_args():
     parser = argparse.ArgumentParser(description="YOLO11x Mobile Camera & Auto-Capture Local Test Server")
-    parser.add_argument("--model", type=str, default="outputs/runs/yolo11x_leaf_finetune/weights/best.pt", help="Path to best.pt")
+    parser.add_argument("--model", type=str, default="checkpoints/best.pt", help="Path to best.pt (default: checkpoints/best.pt)")
     parser.add_argument("--host", type=str, default="0.0.0.0", help="Host address to bind (default: 0.0.0.0)")
     parser.add_argument("--port", type=int, default=8000, help="Port to listen on (default: 8000)")
     parser.add_argument("--conf", type=float, default=0.35, help="Confidence threshold (default: 0.35)")

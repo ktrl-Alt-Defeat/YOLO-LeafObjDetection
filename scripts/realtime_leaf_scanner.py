@@ -41,7 +41,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Real-Time YOLO11x Leaf Scanner")
-    parser.add_argument("--model", type=str, default="outputs/runs/yolo11x_leaf_finetune/weights/best.pt", help="Path to best.pt")
+    parser.add_argument("--model", type=str, default="checkpoints/best.pt", help="Path to best.pt (default: checkpoints/best.pt)")
     parser.add_argument("--camera", type=int, default=0, help="Camera device index (default: 0)")
     parser.add_argument("--conf", type=float, default=0.40, help="Confidence threshold (default: 0.40)")
     parser.add_argument("--iou", type=float, default=0.50, help="NMS IoU threshold (default: 0.50)")
@@ -67,9 +67,26 @@ def compute_iou(box1, box2):
     return intersection / union if union > 0 else 0.0
 
 
+def resolve_model_path(model_arg: str) -> Path:
+    target = Path(model_arg)
+    if target.exists():
+        return target
+    # Fallback search candidates
+    candidates = [
+        Path("checkpoints/best.pt"),
+        Path("checkpoints/yolo11x_leaf.pt"),
+        Path("outputs/runs/yolo11x_leaf_finetune/weights/best.pt"),
+    ]
+    for c in candidates:
+        if c.exists() and c.stat().st_size > 1000000:
+            print(f"Notice: Model checkpoint '{model_arg}' not found. Falling back to '{c}'.", flush=True)
+            return c
+    return target
+
+
 def main():
     args = parse_args()
-    model_path = Path(args.model)
+    model_path = resolve_model_path(args.model)
     output_dir = Path(args.output_dir)
     crops_dir = output_dir / "crops"
     frames_dir = output_dir / "frames"
@@ -89,6 +106,7 @@ def main():
 
     if not model_path.exists():
         print(f"Error: Model checkpoint not found at {model_path}", flush=True)
+        print("Tip: Provide the path via --model <path_to_weights.pt> or place best.pt in checkpoints/.", flush=True)
         sys.exit(1)
 
     print("Loading YOLO11x model...", flush=True)
